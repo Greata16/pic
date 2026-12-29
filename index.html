@@ -33,11 +33,11 @@
     --font-sans: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
     --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
 
-    /* Layout Tokens */
+    /* Layout Tokens — fluid edge-anchored Swiss margins (matches reference edge rhythm) */
     --header-h: 64px;
     --control-h: 36px;
-    --container-max: 1400px;
-    --container-pad: 32px;
+    --container-max: 100%;
+    --container-pad: clamp(20px, 3.2vw, 46px);
   }
 
   html[data-theme="dark"] {
