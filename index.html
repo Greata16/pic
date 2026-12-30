@@ -267,6 +267,8 @@
 
   /* Quote + CTA pushed strictly to the RIGHT column next to the overlapping thumbnail */
   .scores-top {
+    position: relative;
+    z-index: 4;
     margin-left: 52%;
     min-height: 148px;
     display: flex;
@@ -957,7 +959,7 @@
   <text x="16" y="420" font-family="Impact, 'Arial Black', sans-serif" font-size="310" font-weight="900" letter-spacing="-10" fill="#111111" opacity="0.16">05</text>
   <text x="38" y="290" font-family="Impact, 'Arial Black', sans-serif" font-size="168" font-weight="900" letter-spacing="-6" fill="#FAF7F0">RAW</text>
   <text x="40" y="438" font-family="'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="76" font-weight="900" letter-spacing="2" fill="#FACC15" stroke="#111111" stroke-width="2.2">打破网格</text>
-  <text x="44" y="512" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="bold" letter-spacing="3" fill="#FAF7F0" opacity="0.9">CONCRETE POETRY · 2026</text>
+  <text x="36" y="512" font-family="ui-monospace, Menlo, monospace" font-size="13.5" font-weight="bold" letter-spacing="1.6" fill="#FAF7F0" opacity="0.9">CONCRETE POETRY</text>
   <!-- Tilted Polaroid Collage Frame -->
   <g transform="translate(535, 118) rotate(5)">
     <rect x="12" y="12" width="290" height="328" fill="#111111"/>
@@ -983,7 +985,7 @@
     <path d="M884 102 L894 134 L928 128 L902 150 L918 182 L886 164 L858 184 L870 150 L844 132 L876 134 Z" fill="#FAF7F0" stroke-width="3.5"/>
   </g>
   <!-- Punchy tilted sticker badge -->
-  <g transform="translate(362, 356) rotate(-7)">
+  <g transform="translate(344, 356) rotate(-7)">
     <rect x="6" y="6" width="164" height="68" fill="#111111"/>
     <rect width="164" height="68" fill="#FAF7F0" stroke="#111111" stroke-width="3.5"/>
     <text x="82" y="29" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#E11D48" letter-spacing="1.5">ISSUE · 2026</text>
