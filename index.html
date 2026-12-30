@@ -195,7 +195,7 @@
     overflow: hidden;
     box-shadow: 0 28px 60px -28px rgba(26, 26, 26, 0.36);
     cursor: pointer;
-    margin-bottom: -86px;
+    margin-bottom: -54px;
     transition: transform 0.3s ease;
   }
 
@@ -246,13 +246,14 @@
     text-transform: uppercase;
   }
 
-  /* Overlapping Warm Beige Score Panel */
+  /* Overlapping Warm Beige Score Panel — aligned flush to container edges */
   .hero-scores {
     position: relative;
     z-index: 1;
-    max-width: 880px;
+    width: 100%;
+    max-width: 100%;
     background: var(--surface);
-    padding: 116px 44px 40px;
+    padding: 88px 48px 44px;
     display: flex;
     flex-direction: column;
     gap: 32px;
@@ -1051,183 +1052,150 @@
         </div>
       </section>
 
-      <!-- Portrait Nominees Showcase (3-column vertical posters row) -->
+      <!-- Featured Dark & Contrast Showcase (3-column aligned row) -->
       <section class="section-block">
         <div class="section-head">
-          <h2 class="section-heading">FEATURED POSTERS →</h2>
+          <h2 class="section-heading">FEATURED STYLES →</h2>
         </div>
         <div class="projects-grid">
-      <article class="project-card" data-id="1" data-cat="print" data-title="复古印刷与博物图鉴风" data-search="01 复古印刷与博物图鉴风 RETRO PRINT / RISOGRAPH / NATURALIST PLATE 印刷与复古 复古印刷与博物图鉴风，5:2宽幅，暖黄棉纸纹理背景(#F2E8D5)，双线图鉴边框，四角套印十字准星。仅使用朱红(#C6492F)、墨绿(#2A5147)、赭黄(#D59528)、炭黑4种专色油墨，叠加网点与轻微错位套印，左侧植物标本插画，中间分色比例条，右侧衬线标题与盖章，无圆角卡片。">
-        <div class="project-thumb" style="aspect-ratio: 3 / 4; background: #F2E8D5;" role="button" tabindex="0" aria-label="查看 复古印刷与博物图鉴风">
-          <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="复古印刷与博物图鉴风">
-      <rect width="600" height="800" fill="#F2E8D5"/>
-      <rect x="24" y="24" width="552" height="752" fill="none" stroke="rgba(26,26,26,0.18)" stroke-width="1.2"/>
-      <text x="44" y="64" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2.5" fill="rgba(26,26,26,0.5)">PLATE 01</text>
-      <text x="556" y="64" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2" fill="#7A5FD1">印刷与复古</text>
-      <line x1="44" y1="80" x2="556" y2="80" stroke="rgba(26,26,26,0.18)" stroke-width="1"/>
-      <text x="42" y="166" font-family="Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-4" fill="#1A1A1A" opacity="0.14">01</text>
-      <text x="44" y="257" font-family="'Songti SC', Georgia, serif" font-size="38" font-weight="600" fill="#1A1A1A">复古印刷与博物图鉴风</text>
-      <line x1="44" y1="275" x2="120" y2="275" stroke="#7A5FD1" stroke-width="3"/>
-      <svg x="32" y="293" width="536" height="214" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet">
-        
+      <article class="project-card" data-id="2" data-cat="tech" data-title="工程蓝图与剖面微缩风" data-search="02 工程蓝图与剖面微缩风 BLUEPRINT / CUTAWAY / TECHNICAL SCHEMATIC 技术与数据 工程蓝图与机械剖面风，5:2宽幅，氰版蓝底(#092742)叠加精密坐标网格。水平火箭剖面线稿，45°斜线填充表现燃料仓真实比例(26%/64%/10%)，带尺寸标注箭头、编号引出线与右下角工程图框，克制黄青双色高亮。">
+        <div class="project-thumb" style="aspect-ratio: 16 / 10; background: #175182;" role="button" tabindex="0" aria-label="查看 工程蓝图与剖面微缩风">
+          <svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工程蓝图与剖面微缩风">
           <defs>
-            <!-- Paper grain filter -->
-            <filter id="cd01_riso-paper" x="0%" y="0%" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" result="noise"/>
-              <feColorMatrix type="matrix" values="
-                0 0 0 0 0.25
-                0 0 0 0 0.19
-                0 0 0 0 0.12
-                0 0 0 0.08 0" in="noise" result="coloredNoise"/>
-              <feComposite operator="over" in="coloredNoise" in2="SourceGraphic"/>
-            </filter>
-            <!-- Halftone dot pattern -->
-            <pattern id="cd01_riso-dots-ochre" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
-              <circle cx="4.5" cy="4.5" r="2.2" fill="#D59528" opacity="0.55"/>
+            <radialGradient id="nom2_bp-glow" cx="46%" cy="50%" r="65%">
+              <stop offset="0%" stop-color="#175182"/>
+              <stop offset="100%" stop-color="#092742"/>
+            </radialGradient>
+            <pattern id="nom2_bp-grid-sm" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0 L0 0 0 20" fill="none" stroke="#9BD0FF" stroke-width="0.45" opacity="0.2"/>
             </pattern>
-            <pattern id="cd01_riso-dots-teal" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
-              <circle cx="4" cy="4" r="1.65" fill="#2A5147" opacity="0.45"/>
+            <pattern id="nom2_bp-grid-lg" width="100" height="100" patternUnits="userSpaceOnUse">
+              <rect width="100" height="100" fill="url(#nom2_bp-grid-sm)"/>
+              <path d="M100 0 L0 0 0 100" fill="none" stroke="#BCE0FF" stroke-width="0.9" opacity="0.32"/>
             </pattern>
-            <pattern id="cd01_riso-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="7" stroke="#24201C" stroke-width="1" opacity="0.22"/>
+            <pattern id="nom2_bp-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#7AD7F0" stroke-width="1.3" opacity="0.55"/>
+            </pattern>
+            <pattern id="nom2_bp-hatch-amber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#FBBF24" stroke-width="1.2" opacity="0.65"/>
             </pattern>
           </defs>
 
-          <!-- Warm aged folio ground -->
-          <rect width="1000" height="400" fill="#F2E8D5" filter="url(#cd01_riso-paper)"/>
-          <rect width="1000" height="400" fill="#E3D2B3" opacity="0.18"/>
-          <!-- Foxing spots -->
-          <g fill="#B3986E" opacity="0.22">
-            <circle cx="88" cy="64" r="2.5"/><circle cx="142" cy="348" r="3.2"/>
-            <circle cx="468" cy="52" r="2"/><circle cx="622" cy="356" r="2.8"/>
-            <circle cx="912" cy="78" r="3.5"/><circle cx="835" cy="330" r="1.9"/>
-            <circle cx="290" cy="368" r="1.8"/><circle cx="534" cy="312" r="2.1"/>
+          <!-- Cyanotype drafting ground -->
+          <rect width="1000" height="400" fill="url(#nom2_bp-glow)"/>
+          <rect width="1000" height="400" fill="url(#nom2_bp-grid-lg)"/>
+
+          <!-- Technical frame -->
+          <rect x="20" y="20" width="960" height="360" fill="none" stroke="#D8EEFF" stroke-width="1.6"/>
+          <rect x="25" y="25" width="950" height="350" fill="none" stroke="#D8EEFF" stroke-width="0.6" opacity="0.7"/>
+
+          <!-- Coordinate ticks -->
+          <g font-family="monospace" font-size="9" fill="#B8DCFF" opacity="0.7">
+            <text x="100" y="37">A1</text><text x="260" y="37">A2</text>
+            <text x="420" y="37">A3</text><text x="580" y="37">A4</text>
+            <text x="740" y="37">A5</text><text x="900" y="37">A6</text>
           </g>
 
-          <!-- Misregistered background ink shapes -->
-          <circle cx="258" cy="204" r="132" fill="url(#cd01_riso-dots-ochre)"/>
-          <circle cx="266" cy="196" r="132" fill="none" stroke="#C6492F" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>
-          <rect x="448" y="64" width="230" height="272" fill="url(#cd01_riso-dots-teal)"/>
+          <!-- Center axis dashed line -->
+          <line x1="56" y1="196" x2="940" y2="196" stroke="#7AD7F0" stroke-width="0.9" stroke-dasharray="12 5 2 5" opacity="0.65"/>
 
-          <!-- Double folio frame -->
-          <rect x="18" y="18" width="964" height="364" fill="none" stroke="#26211C" stroke-width="2"/>
-          <rect x="26" y="26" width="948" height="348" fill="none" stroke="#26211C" stroke-width="0.75"/>
+          <!-- Horizontal Cutaway Orbital Rocket -->
+          <g transform="translate(86, 134)">
+            <!-- Exhaust nozzle -->
+            <path d="M0 30 L52 44 L52 80 L0 94 Z" fill="rgba(122,215,240,0.08)" stroke="#E6F4FF" stroke-width="1.8"/>
+            <line x1="16" y1="35" x2="16" y2="89" stroke="#7AD7F0" stroke-width="0.9"/>
+            <line x1="34" y1="40" x2="34" y2="84" stroke="#7AD7F0" stroke-width="0.9"/>
 
-          <!-- Crop / registration marks -->
-          <g stroke="#26211C" stroke-width="1" fill="none">
-            <path d="M40 42 H54 M47 35 V49"/><circle cx="47" cy="42" r="4"/>
-            <path d="M946 42 H960 M953 35 V49"/><circle cx="953" cy="42" r="4"/>
-            <path d="M40 358 H54 M47 351 V365"/><circle cx="47" cy="358" r="4"/>
-            <path d="M946 358 H960 M953 351 V365"/><circle cx="953" cy="358" r="4"/>
+            <!-- Engine thrust plumes (schematic arcs) -->
+            <path d="M-2 46 Q-32 62 -2 78" fill="none" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <path d="M-2 36 Q-46 62 -2 88" fill="none" stroke="#FBBF24" stroke-width="0.8" opacity="0.6"/>
+
+            <!-- Main fuselage outer hull -->
+            <path d="M52 24 L592 24 Q678 24 726 62 Q678 100 592 100 L52 100 Z" fill="rgba(9,39,66,0.55)" stroke="#E6F4FF" stroke-width="2.2"/>
+
+            <!-- Tail fins -->
+            <path d="M58 24 L112 24 L74 -22 L52 -22 Z" fill="rgba(122,215,240,0.12)" stroke="#E6F4FF" stroke-width="1.6"/>
+            <path d="M58 100 L112 100 L74 146 L52 146 Z" fill="rgba(122,215,240,0.12)" stroke="#E6F4FF" stroke-width="1.6"/>
+
+            <!-- Section 1: RP-1 Fuel Tank (26%) -->
+            <rect x="64" y="32" width="154" height="60" rx="6" fill="url(#nom2_bp-hatch-amber)" stroke="#FBBF24" stroke-width="1.4"/>
+            <text x="141" y="66" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#FEF3C7">RP-1 · 26%</text>
+
+            <!-- Bulkhead -->
+            <line x1="230" y1="24" x2="230" y2="100" stroke="#E6F4FF" stroke-width="1.6"/>
+
+            <!-- Section 2: LOX Oxidizer Tank (64%) -->
+            <rect x="242" y="32" width="286" height="60" rx="10" fill="url(#nom2_bp-hatch)" stroke="#7AD7F0" stroke-width="1.5"/>
+            <text x="385" y="66" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#E6F4FF">LOX PROPELLANT · 64%</text>
+
+            <!-- Internal baffle ribs -->
+            <line x1="312" y1="32" x2="312" y2="92" stroke="#7AD7F0" stroke-width="0.9" stroke-dasharray="4 4"/>
+            <line x1="456" y1="32" x2="456" y2="92" stroke="#7AD7F0" stroke-width="0.9" stroke-dasharray="4 4"/>
+
+            <!-- Section 3: Payload fairing (10%) -->
+            <line x1="542" y1="24" x2="542" y2="100" stroke="#E6F4FF" stroke-width="1.6"/>
+            <rect x="556" y="42" width="66" height="40" fill="rgba(255,255,255,0.12)" stroke="#E6F4FF" stroke-width="1.3"/>
+            <line x1="556" y1="42" x2="622" y2="82" stroke="#7AD7F0" stroke-width="0.8"/>
+            <line x1="622" y1="42" x2="556" y2="82" stroke="#7AD7F0" stroke-width="0.8"/>
+            <circle cx="654" cy="62" r="10" fill="none" stroke="#FBBF24" stroke-width="1.4"/>
+            <circle cx="654" cy="62" r="3" fill="#FBBF24"/>
           </g>
 
-          <!-- Naturalist Botanical Specimen (Coffea / Olive Branch) with Risograph misregistration -->
-          <!-- Shadow/Misregistration pass (Terracotta) -->
-          <g transform="translate(6,4)" opacity="0.75">
-            <path d="M95 318 C155 268, 225 215, 315 162 C362 134, 398 110, 422 86" fill="none" stroke="#C6492F" stroke-width="5" stroke-linecap="round"/>
-            <path d="M188 248 C155 210, 148 168, 178 134 C216 146, 232 184, 214 226 Z" fill="#C6492F"/>
-            <path d="M262 198 C258 148, 286 112, 330 98 C346 138, 334 176, 294 202 Z" fill="#C6492F"/>
-            <path d="M214 236 C255 248, 292 272, 310 310 C268 318, 230 296, 214 252 Z" fill="#D59528"/>
-            <circle cx="242" cy="182" r="13" fill="#C6492F"/>
-            <circle cx="264" cy="174" r="11" fill="#C6492F"/>
-            <circle cx="258" cy="198" r="10" fill="#C6492F"/>
+          <!-- Dimension lines (top) -->
+          <g stroke="#B8DCFF" stroke-width="1" fill="#B8DCFF" font-family="monospace" font-size="10">
+            <line x1="138" y1="86" x2="812" y2="86"/>
+            <line x1="138" y1="78" x2="138" y2="148" stroke-dasharray="3 3" opacity="0.6"/>
+            <line x1="812" y1="78" x2="812" y2="188" stroke-dasharray="3 3" opacity="0.6"/>
+            <polygon points="138,86 146,82 146,90"/>
+            <polygon points="812,86 804,82 804,90"/>
+            <rect x="405" y="76" width="140" height="19" fill="#0E385C"/>
+            <text x="475" y="89" text-anchor="middle" fill="#E6F4FF" letter-spacing="1">L = 68.4 m (1:250)</text>
           </g>
 
-          <!-- Primary Ink Pass (Deep Forest Green + Charcoal) -->
-          <g>
-            <path d="M95 318 C155 268, 225 215, 315 162 C362 134, 398 110, 422 86" fill="none" stroke="#24201C" stroke-width="4.2" stroke-linecap="round"/>
-            <!-- Leaves -->
-            <path d="M188 248 C155 210, 148 168, 178 134 C216 146, 232 184, 214 226 Z" fill="#2A5147" stroke="#24201C" stroke-width="1.6"/>
-            <path d="M193 236 C188 202, 184 172, 178 136" fill="none" stroke="#F2E8D5" stroke-width="1.3"/>
-            <path d="M262 198 C258 148, 286 112, 330 98 C346 138, 334 176, 294 202 Z" fill="#2A5147" stroke="#24201C" stroke-width="1.6"/>
-            <path d="M272 192 C292 162, 312 130, 329 99" fill="none" stroke="#F2E8D5" stroke-width="1.3"/>
-            <path d="M214 236 C255 248, 292 272, 310 310 C268 318, 230 296, 214 252 Z" fill="#2A5147" stroke="#24201C" stroke-width="1.6"/>
-            <path d="M222 246 C256 266, 284 288, 308 309" fill="none" stroke="#F2E8D5" stroke-width="1.3"/>
-            <path d="M318 162 C348 176, 376 196, 386 226 C356 232, 330 214, 318 180 Z" fill="#2A5147" stroke="#24201C" stroke-width="1.5"/>
-            <path d="M148 278 C118 270, 96 248, 92 218 C122 218, 146 238, 152 268 Z" fill="#D59528" stroke="#24201C" stroke-width="1.5"/>
-            <!-- Berries -->
-            <circle cx="242" cy="182" r="13" fill="#C6492F" stroke="#24201C" stroke-width="1.5"/>
-            <circle cx="264" cy="174" r="11" fill="#D59528" stroke="#24201C" stroke-width="1.5"/>
-            <circle cx="258" cy="198" r="10" fill="#C6492F" stroke="#24201C" stroke-width="1.5"/>
-            <circle cx="238" cy="178" r="3" fill="#F2E8D5" opacity="0.7"/>
-            <circle cx="260" cy="170" r="2.5" fill="#F2E8D5" opacity="0.7"/>
+          <!-- Callout leader lines -->
+          <g font-family="monospace" font-size="10" fill="#E6F4FF">
+            <!-- 01 -->
+            <circle cx="110" cy="176" r="3.5" fill="#FBBF24"/>
+            <polyline points="110,176 74,98 52,98" fill="none" stroke="#FBBF24" stroke-width="1"/>
+            <text x="48" y="92" fill="#FBBF24">01 NOZZLE</text>
+            <!-- 02 -->
+            <circle cx="228" cy="226" r="3.5" fill="#FBBF24"/>
+            <polyline points="228,226 228,296 184,296" fill="none" stroke="#B8DCFF" stroke-width="1"/>
+            <text x="58" y="300">02 STAGE-I FUEL (26%)</text>
+            <text x="58" y="315" fill="#9BD0FF" opacity="0.8">MASS RATIO 1 : 2.46</text>
+            <!-- 03 -->
+            <circle cx="472" cy="226" r="3.5" fill="#7AD7F0"/>
+            <polyline points="472,226 472,312 430,312" fill="none" stroke="#B8DCFF" stroke-width="1"/>
+            <text x="275" y="316">03 CRYOGENIC LOX CORE</text>
+            <text x="275" y="331" fill="#9BD0FF" opacity="0.8">TEMP: -183°C / 4.2 BAR</text>
+            <!-- 04 -->
+            <circle cx="672" cy="176" r="3.5" fill="#7AD7F0"/>
+            <polyline points="672,176 706,120 752,120" fill="none" stroke="#B8DCFF" stroke-width="1"/>
+            <text x="758" y="124">04 PAYLOAD BAY</text>
+            <text x="758" y="139" fill="#9BD0FF" opacity="0.8">10% VOLUME · MAX 22t</text>
           </g>
 
-          <!-- Specimen figure labels -->
-          <g font-family="Georgia, 'Times New Roman', serif" fill="#24201C">
-            <text x="58" y="82" font-size="11" letter-spacing="2">PLATE IV · FOLIO 1894</text>
-            <line x1="58" y1="88" x2="210" y2="88" stroke="#24201C" stroke-width="0.9"/>
-            <text x="150" y="128" font-size="10" font-style="italic">Fig. 1</text>
-            <text x="342" y="96" font-size="10" font-style="italic">Fig. 2</text>
-            <text x="318" y="318" font-size="10" font-style="italic">Fig. 3</text>
+          <!-- Bottom-right Title Block -->
+          <g transform="translate(658, 286)">
+            <rect x="0" y="0" width="302" height="74" fill="#08223A" stroke="#D8EEFF" stroke-width="1.3"/>
+            <line x1="0" y1="30" x2="302" y2="30" stroke="#D8EEFF" stroke-width="0.9"/>
+            <line x1="196" y1="30" x2="196" y2="74" stroke="#D8EEFF" stroke-width="0.9"/>
+            <text x="12" y="21" font-family="monospace" font-size="12.5" font-weight="bold" letter-spacing="1.5" fill="#E6F4FF">ORBITAL CUTAWAY · LV-09</text>
+            <text x="12" y="49" font-family="monospace" font-size="9.5" fill="#9BD0FF">DWG NO. BP-520-REV3</text>
+            <text x="12" y="65" font-family="monospace" font-size="9.5" fill="#9BD0FF">PROJECTION: 3RD ANGLE</text>
+            <text x="208" y="49" font-family="monospace" font-size="9.5" fill="#FBBF24">SCALE 1:250</text>
+            <text x="208" y="65" font-family="monospace" font-size="9.5" fill="#E6F4FF">SHEET 1 / 1</text>
           </g>
-
-          <!-- Center column: Ink composition bars -->
-          <g transform="translate(468, 86)">
-            <text x="0" y="0" font-family="Georgia, serif" font-size="12" letter-spacing="1.5" fill="#24201C" font-weight="bold">INK SEPARATION</text>
-            <line x1="0" y1="8" x2="190" y2="8" stroke="#24201C" stroke-width="1"/>
-
-            <!-- Bar 1 -->
-            <text x="0" y="42" font-family="monospace" font-size="10" fill="#24201C">01 · VERMILION #C6492F</text>
-            <rect x="0" y="49" width="190" height="22" fill="none" stroke="#24201C" stroke-width="1.2"/>
-            <rect x="2" y="51" width="142" height="18" fill="#C6492F"/>
-            <rect x="2" y="51" width="142" height="18" fill="url(#cd01_riso-hatch)"/>
-            <text x="184" y="64" text-anchor="end" font-family="monospace" font-size="10" fill="#24201C">75%</text>
-
-            <!-- Bar 2 -->
-            <text x="0" y="102" font-family="monospace" font-size="10" fill="#24201C">02 · FOREST #2A5147</text>
-            <rect x="0" y="109" width="190" height="22" fill="none" stroke="#24201C" stroke-width="1.2"/>
-            <rect x="2" y="111" width="118" height="18" fill="#2A5147"/>
-            <text x="184" y="124" text-anchor="end" font-family="monospace" font-size="10" fill="#24201C">62%</text>
-
-            <!-- Bar 3 -->
-            <text x="0" y="162" font-family="monospace" font-size="10" fill="#24201C">03 · OCHRE #D59528</text>
-            <rect x="0" y="169" width="190" height="22" fill="none" stroke="#24201C" stroke-width="1.2"/>
-            <rect x="2" y="171" width="84" height="18" fill="#D59528"/>
-            <text x="184" y="184" text-anchor="end" font-family="monospace" font-size="10" fill="#24201C">44%</text>
-
-            <!-- Spot color swatches -->
-            <g transform="translate(0, 214)">
-              <rect x="0" y="0" width="38" height="18" fill="#C6492F" stroke="#24201C" stroke-width="1"/>
-              <rect x="46" y="0" width="38" height="18" fill="#2A5147" stroke="#24201C" stroke-width="1"/>
-              <rect x="92" y="0" width="38" height="18" fill="#D59528" stroke="#24201C" stroke-width="1"/>
-              <rect x="138" y="0" width="38" height="18" fill="#24201C" stroke="#24201C" stroke-width="1"/>
-            </g>
-          </g>
-
-          <!-- Right typographic specimen block -->
-          <g transform="translate(716, 98)" fill="#24201C">
-            <text x="0" y="0" font-family="monospace" font-size="10" letter-spacing="2" fill="#C6492F">BOTANICA · NO. 04</text>
-            <text x="0" y="48" font-family="'Songti SC', Georgia, serif" font-size="44" font-weight="bold" letter-spacing="2">博物志</text>
-            <text x="3" y="76" font-family="Georgia, serif" font-size="15" font-style="italic" fill="#2A5147">Coffea arabica — Print Study</text>
-            <line x1="0" y1="96" x2="220" y2="96" stroke="#24201C" stroke-width="1.2"/>
-            <text x="0" y="122" font-family="monospace" font-size="10.5" fill="#24201C" opacity="0.85">METHOD: 3-PASS RISOGRAPH</text>
-            <text x="0" y="140" font-family="monospace" font-size="10.5" fill="#24201C" opacity="0.85">OFFSET: +6px / +4px REGISTER</text>
-            <text x="0" y="158" font-family="monospace" font-size="10.5" fill="#24201C" opacity="0.85">STOCK: 180gsm COTTON RAG</text>
-            <!-- Stamp -->
-            <g transform="translate(0, 186) rotate(-4)">
-              <rect x="0" y="0" width="142" height="36" fill="none" stroke="#C6492F" stroke-width="2"/>
-              <text x="71" y="23" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="2" fill="#C6492F">ARCHIVAL · OK</text>
-            </g>
-          </g>
-        
-      </svg>
-      <rect x="32" y="293" width="536" height="214" fill="none" stroke="rgba(26,26,26,0.18)" stroke-width="1"/>
-      <line x1="44" y1="533" x2="556" y2="533" stroke="rgba(26,26,26,0.18)" stroke-width="1"/>
-      <text x="44" y="563" font-family="ui-monospace, Menlo, monospace" font-size="12.5" letter-spacing="2" fill="rgba(26,26,26,0.5)">RETRO PRINT</text>
-      <text x="44" y="732" font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="2" fill="rgba(26,26,26,0.5)">PORTRAIT · 3:4</text>
-      <text x="556" y="732" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#7A5FD1">Edition 2026</text>
-      <rect x="44" y="750" width="512" height="2" fill="#7A5FD1" opacity="0.65"/>
-    </svg>
+        </svg>
           <div class="project-hover">
-            <span class="ph-top">NO. 01 | 3:4</span>
+            <span class="ph-top">NO. 02 | 16:10</span>
             <span class="ph-view">VIEW →</span>
           </div>
         </div>
         <div class="project-meta">
           <div class="project-title-row">
-            <h3 class="project-title">复古印刷与博物图鉴风</h3>
-            <button class="fav-btn" type="button" data-fav="1" aria-label="收藏 复古印刷与博物图鉴风" title="收藏">
+            <h3 class="project-title">工程蓝图与剖面微缩风</h3>
+            <button class="fav-btn" type="button" data-fav="2" aria-label="收藏 工程蓝图与剖面微缩风" title="收藏">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.2l2.68 5.43 6 .87-4.34 4.23 1.02 5.97L12 16.88l-5.36 2.82 1.02-5.97-4.34-4.23 6-.87L12 3.2z"/></svg>
             </button>
           </div>
@@ -1236,348 +1204,44 @@
             <span class="sc-item active" title="UX"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 4V2H6v2H2v4c0 2.76 2.24 5 5 5h.17A6.01 6.01 0 0 0 11 16.92V19H8v2h8v-2h-3v-2.08A6.01 6.01 0 0 0 16.83 13H17c2.76 0 5-2.24 5-5V4h-4zM4 8V6h2v5c-1.1 0-2-.9-2-3zm16 0c0 2.1-.9 3-2 3V6h2v2z"/></svg><span>UX</span></span>
             <span class="sc-item active" title="INN"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 4V2H6v2H2v4c0 2.76 2.24 5 5 5h.17A6.01 6.01 0 0 0 11 16.92V19H8v2h8v-2h-3v-2.08A6.01 6.01 0 0 0 16.83 13H17c2.76 0 5-2.24 5-5V4h-4zM4 8V6h2v5c-1.1 0-2-.9-2-3zm16 0c0 2.1-.9 3-2 3V6h2v2z"/></svg><span>INN</span></span>
             <span class="sc-sep">|</span>
-            <span class="sc-panel">SCORE <strong>9.03</strong></span>
+            <span class="sc-panel">SCORE <strong>9.07</strong></span>
           </div>
         </div>
       </article>
-      <article class="project-card" data-id="16" data-cat="print" data-title="国家公园丝网海报风" data-search="16 国家公园丝网海报风 PARK POSTER · WPA SCREEN-PRINT 印刷与复古 国家公园丝网海报风，5:2宽幅，复古米白画框边，层叠扁平暖色落日天空(金黄/杏橙/陶土红)，剪影远山、前景深绿松林与微缩登山者比例参照，底部深绿宽幅标题带。">
-        <div class="project-thumb" style="aspect-ratio: 2 / 3; background: #F2EAD9;" role="button" tabindex="0" aria-label="查看 国家公园丝网海报风">
-          <svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 800 1200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="国家公园丝网海报风圣诞节海报">
-        <defs>
-          <!-- Subtle archival paper grain applied only to cream base -->
-          <filter id="nom16_paper-grain" x="0%" y="0%" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="25" result="n"/>
-            <feColorMatrix type="matrix" values="
-              0 0 0 0 0.35
-              0 0 0 0 0.28
-              0 0 0 0 0.18
-              0 0 0 0.075 0" in="n" result="gn"/>
-            <feComposite operator="over" in="gn" in2="SourceGraphic"/>
-          </filter>
-          <clipPath id="nom16_inner-clip">
-            <rect x="40" y="40" width="720" height="878"/>
-          </clipPath>
-          <clipPath id="nom16_moon-clip">
-            <circle cx="400" cy="340" r="142"/>
-          </clipPath>
-        </defs>
-
-        <!-- Vintage cream poster border -->
-        <rect width="800" height="1200" fill="#F2EAD9" filter="url(#nom16_paper-grain)"/>
-
-        <!-- Poster artwork scene -->
-        <g clip-path="url(#nom16_inner-clip)">
-          <!-- Layered flat winter twilight sky bands -->
-          <rect x="40" y="40" width="720" height="878" fill="#1C3A40"/>
-          <rect x="40" y="210" width="720" height="220" fill="#2A5157"/>
-          <rect x="40" y="340" width="720" height="180" fill="#3C6B6E"/>
-          <rect x="40" y="445" width="720" height="110" fill="#9E4738" opacity="0.55"/>
-
-          <!-- Subtle diagonal silk-screen light rays from the North Star -->
-          <g fill="#FFF3D6" opacity="0.08">
-            <polygon points="400,136 160,40 245,40"/>
-            <polygon points="400,136 555,40 640,40"/>
-            <polygon points="400,136 40,260 40,200"/>
-            <polygon points="400,136 760,200 760,260"/>
-            <polygon points="400,136 330,480 470,480"/>
-          </g>
-
-          <!-- Iconic North Star / Star of Bethlehem -->
-          <g transform="translate(400, 136)" fill="#FFF3D6">
-            <polygon points="0,-52 9,-12 46,0 9,12 0,52 -9,12 -46,0 -9,-12"/>
-            <polygon points="0,-24 7,-7 24,0 7,7 0,24 -7,7 -24,0 -7,-7" fill="#F2B857"/>
-            <circle cx="0" cy="0" r="6" fill="#FFF3D6"/>
-          </g>
-
-          <!-- Falling crisp flat snowflakes (sky) -->
-          <g fill="#FFF3D6" opacity="0.82">
-            <circle cx="112" cy="118" r="3.5"/><circle cx="196" cy="176" r="2.8"/>
-            <circle cx="274" cy="96" r="3.2"/><circle cx="308" cy="214" r="2.4"/>
-            <circle cx="496" cy="108" r="3"/><circle cx="534" cy="196" r="3.6"/>
-            <circle cx="618" cy="134" r="2.6"/><circle cx="688" cy="188" r="3.4"/>
-            <circle cx="88" cy="248" r="2.8"/><circle cx="164" cy="312" r="3.4"/>
-            <circle cx="642" cy="276" r="3.2"/><circle cx="716" cy="338" r="2.6"/>
-            <circle cx="236" cy="252" r="2.2"/><circle cx="566" cy="288" r="2.5"/>
-          </g>
-
-          <!-- Full cream winter moon -->
-          <circle cx="400" cy="340" r="142" fill="#FFF3D6"/>
-          <!-- Screen-print crescent clouds crossing the moon -->
-          <g clip-path="url(#nom16_moon-clip)" fill="#2A5157" opacity="0.18">
-            <rect x="240" y="388" width="320" height="12" rx="6"/>
-            <rect x="275" y="414" width="250" height="10" rx="5"/>
-            <rect x="300" y="246" width="160" height="8" rx="4"/>
-          </g>
-
-          <!-- Distant flat alpine peak layer 1 (Cranberry shadow / sunlit cream ridge) -->
-          <polygon points="40,560 176,386 296,492 400,342 528,476 648,364 760,510 760,640 40,640" fill="#B84A39"/>
-          <!-- Snow-cap highlight facets -->
-          <polygon points="176,386 226,431 196,442 174,424 148,438" fill="#FFF3D6" opacity="0.92"/>
-          <polygon points="400,342 454,398 422,412 400,392 372,410" fill="#FFF3D6" opacity="0.92"/>
-          <polygon points="648,364 694,422 664,432 646,410 618,426" fill="#FFF3D6" opacity="0.92"/>
-
-          <!-- Mid mountain layer 2 (Deep slate teal) -->
-          <polygon points="40,624 218,468 378,568 564,458 760,596 760,720 40,720" fill="#2A5157"/>
-          <polygon points="218,468 272,506 232,512 214,498" fill="#F2EAD9" opacity="0.55"/>
-          <polygon points="564,458 616,498 580,506 560,490" fill="#F2EAD9" opacity="0.55"/>
-
-          <!-- Rolling snowfield valley -->
-          <path d="M40,618 Q260,560 440,626 Q620,686 760,606 L760,918 L40,918 Z" fill="#E8E1D0"/>
-          <!-- Soft curved snow shadow contour -->
-          <path d="M40,688 Q230,636 452,704 Q612,752 760,692 L760,918 L40,918 Z" fill="#D4CFC1"/>
-
-          <!-- Winding moonlight-reflecting winter trail / creek -->
-          <path d="M362,606 C320,664 260,692 318,748 C374,804 494,812 438,918 L286,918 C346,826 248,808 228,744 C208,680 302,652 346,606 Z" fill="#2A5157"/>
-          <!-- Golden moonlight ripples on creek -->
-          <g fill="#F2B857" opacity="0.85">
-            <rect x="336" y="628" width="24" height="4" rx="2"/>
-            <rect x="302" y="660" width="38" height="5" rx="2.5"/>
-            <rect x="266" y="704" width="48" height="5" rx="2.5"/>
-            <rect x="284" y="758" width="52" height="5" rx="2.5"/>
-            <rect x="334" y="814" width="60" height="6" rx="3"/>
-            <rect x="348" y="868" width="70" height="6" rx="3"/>
-          </g>
-
-          <!-- Cozy timber alpine cabin with golden glowing window -->
-          <g transform="translate(154, 610)">
-            <!-- Chimney + flat cream smoke curls -->
-            <rect x="66" y="-26" width="14" height="30" fill="#5A3328"/>
-            <path d="M73,-32 Q62,-48 76,-64 Q90,-78 78,-94" fill="none" stroke="#FFF3D6" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
-            <!-- Cabin roof (snow blanketed) -->
-            <polygon points="-14,16 46,-28 106,16" fill="#B83E32"/>
-            <polygon points="-18,16 46,-32 110,16 98,20 46,-18 -6,20" fill="#FFF3D6"/>
-            <!-- Timber walls -->
-            <rect x="0" y="16" width="92" height="54" fill="#6E3F2F"/>
-            <!-- Door & glowing windows -->
-            <rect x="18" y="34" width="18" height="36" fill="#46251C"/>
-            <rect x="48" y="28" width="26" height="24" fill="#F2B857"/>
-            <line x1="61" y1="28" x2="61" y2="52" stroke="#6E3F2F" stroke-width="2.5"/>
-            <line x1="48" y1="40" x2="74" y2="40" stroke="#6E3F2F" stroke-width="2.5"/>
-            <!-- Warm light spill on snow -->
-            <polygon points="48,70 74,70 96,94 34,94" fill="#F2B857" opacity="0.32"/>
-          </g>
-
-          <!-- Mid-ground pine trees left -->
-          <g fill="#2E5659">
-            <polygon points="94,560 58,690 130,690"/>
-            <polygon points="94,598 48,738 140,738"/>
-            <polygon points="292,554 266,646 318,646"/>
-            <polygon points="488,566 462,664 514,664"/>
-            <polygon points="534,548 504,672 564,672"/>
-          </g>
-
-          <!-- Hero Decorated Christmas Pine (right foreground) -->
-          <g transform="translate(612, 476)">
-            <rect x="-12" y="318" width="24" height="56" fill="#4A2E23"/>
-            <polygon points="0,0 -52,98 52,98" fill="#1B3A37"/>
-            <polygon points="0,58 -78,176 78,176" fill="#1B3A37"/>
-            <polygon points="0,124 -106,256 106,256" fill="#17312E"/>
-            <polygon points="0,192 -128,332 128,332" fill="#142A28"/>
-            <!-- Crisp snow-dusted branch rims -->
-            <polygon points="0,0 -18,34 18,34" fill="#FFF3D6" opacity="0.9"/>
-            <polyline points="-52,98 -22,82 0,94 22,82 52,98" fill="none" stroke="#FFF3D6" stroke-width="4" stroke-linejoin="round" opacity="0.72"/>
-            <polyline points="-78,176 -34,158 0,170 34,158 78,176" fill="none" stroke="#FFF3D6" stroke-width="4" stroke-linejoin="round" opacity="0.62"/>
-            <!-- Flat screen-print garlands -->
-            <path d="M-36,84 Q0,104 36,84" fill="none" stroke="#F2B857" stroke-width="3.5"/>
-            <path d="M-64,160 Q0,188 64,160" fill="none" stroke="#F2B857" stroke-width="3.5"/>
-            <path d="M-88,242 Q0,276 88,242" fill="none" stroke="#F2B857" stroke-width="4"/>
-            <!-- Cranberry & Gold ornaments -->
-            <circle cx="-18" cy="118" r="7.5" fill="#B83E32"/>
-            <circle cx="26" cy="134" r="6.5" fill="#F2B857"/>
-            <circle cx="-36" cy="196" r="8" fill="#FFF3D6"/>
-            <circle cx="14" cy="212" r="8.5" fill="#B83E32"/>
-            <circle cx="52" cy="198" r="7" fill="#F2B857"/>
-            <circle cx="-58" cy="284" r="9" fill="#B83E32"/>
-            <circle cx="-8" cy="296" r="8" fill="#F2B857"/>
-            <circle cx="48" cy="282" r="8.5" fill="#B83E32"/>
-            <circle cx="82" cy="304" r="6.5" fill="#FFF3D6"/>
-            <!-- Golden Star Topper -->
-            <polygon points="0,-28 7,-8 28,-8 11,4 17,24 0,12 -17,24 -11,4 -28,-8 -7,-8" fill="#F2B857"/>
-          </g>
-
-          <!-- Foreground pine framing left edge -->
-          <g fill="#152C2A">
-            <polygon points="74,648 16,812 132,812"/>
-            <polygon points="74,712 -8,920 156,920"/>
-          </g>
-
-          <!-- Tiny WPA Hiker silhouette with glowing warm lantern (for scale!) -->
-          <g transform="translate(428, 796)">
-            <ellipse cx="0" cy="48" rx="22" ry="6" fill="#2A5157" opacity="0.28"/>
-            <!-- Lantern glow halo -->
-            <circle cx="26" cy="24" r="24" fill="#F2B857" opacity="0.32"/>
-            <circle cx="26" cy="24" r="10" fill="#F2B857" opacity="0.65"/>
-            <circle cx="26" cy="24" r="4" fill="#FFF3D6"/>
-            <!-- Person body -->
-            <circle cx="0" cy="-6" r="7" fill="#1B3538"/>
-            <path d="M-9,4 L9,4 L12,32 L-11,32 Z" fill="#B83E32"/>
-            <line x1="-5" y1="32" x2="-7" y2="48" stroke="#1B3538" stroke-width="5" stroke-linecap="round"/>
-            <line x1="5" y1="32" x2="9" y2="48" stroke="#1B3538" stroke-width="5" stroke-linecap="round"/>
-            <line x1="8" y1="10" x2="24" y2="20" stroke="#1B3538" stroke-width="4" stroke-linecap="round"/>
-            <!-- Knit beanie accent -->
-            <path d="M-7,-8 Q0,-18 7,-8 Z" fill="#B83E32"/>
-            <circle cx="0" cy="-16" r="3" fill="#FFF3D6"/>
-          </g>
-
-          <!-- Foreground gentle snowfall -->
-          <g fill="#FFFFFF" opacity="0.72">
-            <circle cx="148" cy="760" r="4"/><circle cx="264" cy="836" r="3"/>
-            <circle cx="496" cy="744" r="3.6"/><circle cx="716" cy="698" r="4"/>
-            <circle cx="524" cy="860" r="2.8"/><circle cx="192" cy="872" r="3.2"/>
-          </g>
-
-          <!-- Subtle vintage border frame line inside artwork -->
-          <rect x="40" y="40" width="720" height="878" fill="none" stroke="#1B3538" stroke-width="3"/>
-        </g>
-
-        <!-- Bottom WPA Screen-Print Title Band -->
-        <rect x="40" y="918" width="720" height="242" fill="#1B3538"/>
-        <!-- Decorative cranberry & gold accent rules -->
-        <rect x="40" y="918" width="720" height="10" fill="#B83E32"/>
-        <line x1="84" y1="966" x2="232" y2="966" stroke="#F2B857" stroke-width="1.6"/>
-        <line x1="568" y1="966" x2="716" y2="966" stroke="#F2B857" stroke-width="1.6"/>
-        <text x="400" y="971" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="4.5" fill="#F2B857">WINTER WONDERLAND · 2026</text>
-
-        <!-- Monumental Condensed Poster Headline -->
-        <text x="400" y="1052" text-anchor="middle" font-family="Impact, 'Arial Black', 'Helvetica Neue', sans-serif" font-size="76" letter-spacing="4" fill="#F6EEDB">MERRY CHRISTMAS</text>
-
-        <!-- Chinese Subtitle -->
-        <text x="400" y="1098" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Songti SC', serif" font-size="24" font-weight="600" letter-spacing="8" fill="#F2B857">圣诞快乐 · 平安夜限定</text>
-
-        <!-- Footer Edition Line -->
-        <line x1="84" y1="1124" x2="716" y2="1124" stroke="#F6EEDB" stroke-width="0.9" opacity="0.28"/>
-        <text x="84" y="1144" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2.2" fill="#F6EEDB" opacity="0.72">WPA SCREEN-PRINT EDITION</text>
-        <text x="716" y="1144" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2.2" fill="#F6EEDB" opacity="0.72">NO. 1225 · 1600×2400</text>
-      </svg>
-          <div class="project-hover">
-            <span class="ph-top">NO. 16 | 2:3</span>
-            <span class="ph-view">VIEW →</span>
-          </div>
-        </div>
-        <div class="project-meta">
-          <div class="project-title-row">
-            <h3 class="project-title">国家公园丝网海报风</h3>
-            <button class="fav-btn" type="button" data-fav="16" aria-label="收藏 国家公园丝网海报风" title="收藏">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.2l2.68 5.43 6 .87-4.34 4.23 1.02 5.97L12 16.88l-5.36 2.82 1.02-5.97-4.34-4.23 6-.87L12 3.2z"/></svg>
-            </button>
-          </div>
-          <div class="project-scores">
-            <span class="sc-item active" title="UI"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 4V2H6v2H2v4c0 2.76 2.24 5 5 5h.17A6.01 6.01 0 0 0 11 16.92V19H8v2h8v-2h-3v-2.08A6.01 6.01 0 0 0 16.83 13H17c2.76 0 5-2.24 5-5V4h-4zM4 8V6h2v5c-1.1 0-2-.9-2-3zm16 0c0 2.1-.9 3-2 3V6h2v2z"/></svg><span>UI</span></span>
-            <span class="sc-item active" title="UX"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 4V2H6v2H2v4c0 2.76 2.24 5 5 5h.17A6.01 6.01 0 0 0 11 16.92V19H8v2h8v-2h-3v-2.08A6.01 6.01 0 0 0 16.83 13H17c2.76 0 5-2.24 5-5V4h-4zM4 8V6h2v5c-1.1 0-2-.9-2-3zm16 0c0 2.1-.9 3-2 3V6h2v2z"/></svg><span>UX</span></span>
-            <span class="sc-item active" title="INN"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 4V2H6v2H2v4c0 2.76 2.24 5 5 5h.17A6.01 6.01 0 0 0 11 16.92V19H8v2h8v-2h-3v-2.08A6.01 6.01 0 0 0 16.83 13H17c2.76 0 5-2.24 5-5V4h-4zM4 8V6h2v5c-1.1 0-2-.9-2-3zm16 0c0 2.1-.9 3-2 3V6h2v2z"/></svg><span>INN</span></span>
-            <span class="sc-sep">|</span>
-            <span class="sc-panel">SCORE <strong>8.50</strong></span>
-          </div>
-        </div>
-      </article>
-      <article class="project-card" data-id="3" data-cat="orient" data-title="杂志社论与克制留白风" data-search="03 杂志社论与克制留白风 EDITORIAL / ANALOG MEDITATION 东方与人文 杂志社论与克制留白风，5:2宽幅，温润棉纸底(#F6F3EC)与细微纸纹。90%呼吸留白，左侧大号衬线标题配极小等宽页眉与朱红小印章(#B63A2A)，右侧极简同心圆弧与地平线剪影构图，呈现美术馆画册跨页质感。">
-        <div class="project-thumb" style="aspect-ratio: 4 / 5; background: #F6F3EC;" role="button" tabindex="0" aria-label="查看 杂志社论与克制留白风">
-          <svg viewBox="0 0 600 750" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="杂志社论与克制留白风">
-      <rect width="600" height="750" fill="#F6F3EC"/>
-      <rect x="24" y="24" width="552" height="702" fill="none" stroke="rgba(26,26,26,0.18)" stroke-width="1.2"/>
-      <text x="44" y="64" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2.5" fill="rgba(26,26,26,0.5)">PLATE 03</text>
-      <text x="556" y="64" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2" fill="#7A5FD1">东方与人文</text>
-      <line x1="44" y1="80" x2="556" y2="80" stroke="rgba(26,26,26,0.18)" stroke-width="1"/>
-      <text x="42" y="166" font-family="Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-4" fill="#1A1A1A" opacity="0.14">03</text>
-      <text x="44" y="232" font-family="'Songti SC', Georgia, serif" font-size="38" font-weight="600" fill="#1A1A1A">杂志社论与克制留白风</text>
-      <line x1="44" y1="250" x2="120" y2="250" stroke="#7A5FD1" stroke-width="3"/>
-      <svg x="32" y="268" width="536" height="214" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet">
-        
+      <article class="project-card" data-id="62" data-cat="dark" data-title="电影胶片调色风" data-search="62 电影胶片调色风 CINEMATIC · ANAMORPHIC FRAME 暗黑与电子 电影胶片调色风，5:2宽幅，青橙电影暗调(#081217)，宽银幕黑边与柔和散景光斑，暖琥珀色逆光晕染，底部极简字幕与时间码。">
+        <div class="project-thumb" style="aspect-ratio: 16 / 10; background: #081217;" role="button" tabindex="0" aria-label="查看 电影胶片调色风">
+          <svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电影胶片调色风">
           <defs>
-            <filter id="cd03_ed-paper" x="0%" y="0%" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
-              <feColorMatrix type="matrix" values="
-                0 0 0 0 0.15
-                0 0 0 0 0.14
-                0 0 0 0 0.12
-                0 0 0 0.045 0" in="noise" result="soft"/>
-              <feComposite operator="over" in="soft" in2="SourceGraphic"/>
-            </filter>
-            <radialGradient id="cd03_ed-sun" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#D4B89B" stop-opacity="0.55"/>
-              <stop offset="70%" stop-color="#C9A88A" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#F6F3EC" stop-opacity="0"/>
+            <radialGradient id="nom62_cn-warm" cx="72%" cy="48%" r="45%">
+              <stop offset="0%" stop-color="#E08A3C" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#081217" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="nom62_cn-teal" cx="24%" cy="55%" r="50%">
+              <stop offset="0%" stop-color="#1E6B7B" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#081217" stop-opacity="0"/>
             </radialGradient>
           </defs>
-
-          <!-- Quiet cotton paper canvas -->
-          <rect width="1000" height="400" fill="#F6F3EC" filter="url(#cd03_ed-paper)"/>
-
-          <!-- Vast editorial grid lines (whisper quiet) -->
-          <line x1="60" y1="48" x2="940" y2="48" stroke="#1E1D1B" stroke-width="0.6" opacity="0.25"/>
-          <line x1="60" y1="352" x2="940" y2="352" stroke="#1E1D1B" stroke-width="0.6" opacity="0.25"/>
-          <line x1="560" y1="48" x2="560" y2="352" stroke="#1E1D1B" stroke-width="0.5" opacity="0.16"/>
-
-          <!-- Running header & folio -->
-          <g font-family="Georgia, 'Times New Roman', serif" font-size="10.5" fill="#1E1D1B" opacity="0.65" letter-spacing="2">
-            <text x="60" y="38">ISSUE 09 · WINTER</text>
-            <text x="560" y="38">ESSAY ON SPACE</text>
-            <text x="940" y="38" text-anchor="end">P. 042</text>
-          </g>
-
-          <!-- Left typography: Sculptural serif & vast breathing room -->
-          <g fill="#1B1917">
-            <text x="62" y="182" font-family="'Songti SC', 'STSong', Georgia, serif" font-size="88" font-weight="400" letter-spacing="-2">留白</text>
-            <text x="262" y="180" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-style="italic" font-weight="400" fill="#5A534A">Silence</text>
-            <line x1="64" y1="212" x2="148" y2="212" stroke="#B63A2A" stroke-width="1.8"/>
-            <text x="64" y="246" font-family="Georgia, serif" font-size="13.5" fill="#3D3934" letter-spacing="0.4">Ninety percent breath. Ten percent signal.</text>
-            <text x="64" y="270" font-family="'PingFang SC', sans-serif" font-size="12" fill="#6F6960" letter-spacing="1">空间本身就是信息，克制比装饰更有力量。</text>
-          </g>
-
-          <!-- Small vermilion editorial seal -->
-          <g transform="translate(64, 304)">
-            <rect x="0" y="0" width="24" height="24" fill="#B63A2A"/>
-            <text x="12" y="16.5" text-anchor="middle" font-family="'Songti SC', serif" font-size="12" fill="#F6F3EC">静</text>
-            <text x="36" y="16" font-family="monospace" font-size="9.5" letter-spacing="1.6" fill="#6F6960">MONOGRAPH · 2026</text>
-          </g>
-
-          <!-- Right 45%: Analog Meditation Geometry -->
-          <g transform="translate(750, 200)">
-            <circle cx="0" cy="0" r="145" fill="url(#cd03_ed-sun)"/>
-            <!-- Delicate concentric arcs -->
-            <circle cx="0" cy="0" r="112" fill="none" stroke="#1E1D1B" stroke-width="0.7" opacity="0.28"/>
-            <circle cx="0" cy="0" r="82" fill="none" stroke="#1E1D1B" stroke-width="0.7" opacity="0.38"/>
-            <path d="M-112 18 A112 112 0 0 1 112 18" fill="none" stroke="#B63A2A" stroke-width="1.2" opacity="0.8"/>
-            <!-- Horizon bar -->
-            <line x1="-152" y1="18" x2="152" y2="18" stroke="#1E1D1B" stroke-width="1.1"/>
-            <!-- Minimalist stone/shadow silhouette -->
-            <path d="M-54 18 C-48 -28, -14 -58, 12 -52 C42 -46, 56 -12, 58 18 Z" fill="#2A2724"/>
-            <ellipse cx="0" cy="24" rx="54" ry="4" fill="#1E1D1B" opacity="0.14"/>
-            <!-- Subtle dot accent -->
-            <circle cx="64" cy="-64" r="10" fill="#B63A2A" opacity="0.88"/>
-            <!-- Delicate vertical rhythm ticks below horizon -->
-            <g stroke="#1E1D1B" stroke-width="0.9" opacity="0.45">
-              <line x1="-70" y1="42" x2="-70" y2="56"/>
-              <line x1="-42" y1="42" x2="-42" y2="70"/>
-              <line x1="-14" y1="42" x2="-14" y2="86"/>
-              <line x1="14" y1="42" x2="14" y2="62"/>
-              <line x1="42" y1="42" x2="42" y2="74"/>
-              <line x1="70" y1="42" x2="70" y2="50"/>
-            </g>
-            <text x="0" y="114" text-anchor="middle" font-family="monospace" font-size="9" letter-spacing="2" fill="#6F6960">35.6762° N · 139.6503° E</text>
-          </g>
-
-          <!-- Footer hairline note -->
-          <text x="60" y="370" font-family="monospace" font-size="9.5" fill="#6F6960" letter-spacing="1.2">FIG. 01 — BALANCE &amp; NEGATIVE SPACE</text>
-          <text x="940" y="370" text-anchor="end" font-family="monospace" font-size="9.5" fill="#6F6960" letter-spacing="1.2">RATIO 9 : 1</text>
-        
-      </svg>
-      <rect x="32" y="268" width="536" height="214" fill="none" stroke="rgba(26,26,26,0.18)" stroke-width="1"/>
-      <line x1="44" y1="508" x2="556" y2="508" stroke="rgba(26,26,26,0.18)" stroke-width="1"/>
-      <text x="44" y="538" font-family="ui-monospace, Menlo, monospace" font-size="12.5" letter-spacing="2" fill="rgba(26,26,26,0.5)">EDITORIAL</text>
-      <text x="44" y="682" font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="2" fill="rgba(26,26,26,0.5)">PORTRAIT · 4:5</text>
-      <text x="556" y="682" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#7A5FD1">Edition 2026</text>
-      <rect x="44" y="700" width="512" height="2" fill="#7A5FD1" opacity="0.65"/>
-    </svg>
+          <rect width="1000" height="400" fill="#081217"/>
+          <rect width="1000" height="400" fill="url(#nom62_cn-teal)"/>
+          <rect width="1000" height="400" fill="url(#nom62_cn-warm)"/>
+          <circle cx="680" cy="175" r="46" fill="#F4A261" opacity="0.22"/>
+          <circle cx="780" cy="220" r="70" fill="#E08A3C" opacity="0.14"/>
+          <circle cx="560" cy="240" r="30" fill="#5BC0BE" opacity="0.18"/>
+          <rect x="0" y="0" width="1000" height="32" fill="#020507"/>
+          <rect x="0" y="368" width="1000" height="32" fill="#020507"/>
+          <text x="64" y="276" font-family="Georgia, serif" font-size="52" font-weight="400" letter-spacing="3" fill="#F5F1E8">MIDNIGHT REEL</text>
+          <text x="66" y="314" font-family="monospace" font-size="13" letter-spacing="4" fill="#E08A3C">SCENE 62 · 2.50:1 ANAMORPHIC</text>
+          <text x="936" y="314" text-anchor="end" font-family="monospace" font-size="12" fill="#94A3B8">01:42:18:04</text>
+        </svg>
           <div class="project-hover">
-            <span class="ph-top">NO. 03 | 4:5</span>
+            <span class="ph-top">NO. 62 | 16:10</span>
             <span class="ph-view">VIEW →</span>
           </div>
         </div>
         <div class="project-meta">
           <div class="project-title-row">
-            <h3 class="project-title">杂志社论与克制留白风</h3>
-            <button class="fav-btn" type="button" data-fav="3" aria-label="收藏 杂志社论与克制留白风" title="收藏">
+            <h3 class="project-title">电影胶片调色风</h3>
+            <button class="fav-btn" type="button" data-fav="62" aria-label="收藏 电影胶片调色风" title="收藏">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.2l2.68 5.43 6 .87-4.34 4.23 1.02 5.97L12 16.88l-5.36 2.82 1.02-5.97-4.34-4.23 6-.87L12 3.2z"/></svg>
             </button>
           </div>
@@ -1586,7 +1250,48 @@
             <span class="sc-item active" title="UX"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 4V2H6v2H2v4c0 2.76 2.24 5 5 5h.17A6.01 6.01 0 0 0 11 16.92V19H8v2h8v-2h-3v-2.08A6.01 6.01 0 0 0 16.83 13H17c2.76 0 5-2.24 5-5V4h-4zM4 8V6h2v5c-1.1 0-2-.9-2-3zm16 0c0 2.1-.9 3-2 3V6h2v2z"/></svg><span>UX</span></span>
             <span class="sc-item active" title="INN"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 4V2H6v2H2v4c0 2.76 2.24 5 5 5h.17A6.01 6.01 0 0 0 11 16.92V19H8v2h8v-2h-3v-2.08A6.01 6.01 0 0 0 16.83 13H17c2.76 0 5-2.24 5-5V4h-4zM4 8V6h2v5c-1.1 0-2-.9-2-3zm16 0c0 2.1-.9 3-2 3V6h2v2z"/></svg><span>INN</span></span>
             <span class="sc-sep">|</span>
-            <span class="sc-panel">SCORE <strong>8.60</strong></span>
+            <span class="sc-panel">SCORE <strong>9.00</strong></span>
+          </div>
+        </div>
+      </article>
+      <article class="project-card" data-id="68" data-cat="dark" data-title="复古波普暗格风" data-search="68 复古波普暗格风 RETRO POP GRID · MIDNIGHT 暗黑与电子 复古波普暗格风，5:2宽幅，深梅紫黑底(#160E24)，粗线条复古格子网格，珊瑚橙(#F46A4E)与薄荷绿(#4AD9B3)扁平几何徽章，80年代海报感。">
+        <div class="project-thumb" style="aspect-ratio: 16 / 10; background: #160E24;" role="button" tabindex="0" aria-label="查看 复古波普暗格风">
+          <svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="复古波普暗格风">
+          <defs>
+            <pattern id="nom68_rp-g" width="50" height="50" patternUnits="userSpaceOnUse">
+              <path d="M50 0 L0 0 0 50" fill="none" stroke="#4C3575" stroke-width="1.4"/>
+            </pattern>
+          </defs>
+          <rect width="1000" height="400" fill="#160E24"/>
+          <rect width="1000" height="400" fill="url(#nom68_rp-g)"/>
+          <circle cx="760" cy="200" r="118" fill="#F46A4E"/>
+          <rect x="640" y="198" width="240" height="24" fill="#4AD9B3"/>
+          <polygon points="620,104 712,104 666,184" fill="#FDE047"/>
+          <g transform="translate(72, 114)">
+            <rect x="8" y="8" width="440" height="172" fill="#4AD9B3"/>
+            <rect width="440" height="172" fill="#160E24" stroke="#F46A4E" stroke-width="4"/>
+            <text x="220" y="98" text-anchor="middle" font-family="Impact, sans-serif" font-size="72" letter-spacing="4" fill="#FDE047">POP GRID</text>
+            <text x="220" y="138" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="4" fill="#4AD9B3">MIDNIGHT EDITION · 68</text>
+          </g>
+        </svg>
+          <div class="project-hover">
+            <span class="ph-top">NO. 68 | 16:10</span>
+            <span class="ph-view">VIEW →</span>
+          </div>
+        </div>
+        <div class="project-meta">
+          <div class="project-title-row">
+            <h3 class="project-title">复古波普暗格风</h3>
+            <button class="fav-btn" type="button" data-fav="68" aria-label="收藏 复古波普暗格风" title="收藏">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.2l2.68 5.43 6 .87-4.34 4.23 1.02 5.97L12 16.88l-5.36 2.82 1.02-5.97-4.34-4.23 6-.87L12 3.2z"/></svg>
+            </button>
+          </div>
+          <div class="project-scores">
+            <span class="sc-item active" title="UI"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 4V2H6v2H2v4c0 2.76 2.24 5 5 5h.17A6.01 6.01 0 0 0 11 16.92V19H8v2h8v-2h-3v-2.08A6.01 6.01 0 0 0 16.83 13H17c2.76 0 5-2.24 5-5V4h-4zM4 8V6h2v5c-1.1 0-2-.9-2-3zm16 0c0 2.1-.9 3-2 3V6h2v2z"/></svg><span>UI</span></span>
+            <span class="sc-item active" title="UX"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 4V2H6v2H2v4c0 2.76 2.24 5 5 5h.17A6.01 6.01 0 0 0 11 16.92V19H8v2h8v-2h-3v-2.08A6.01 6.01 0 0 0 16.83 13H17c2.76 0 5-2.24 5-5V4h-4zM4 8V6h2v5c-1.1 0-2-.9-2-3zm16 0c0 2.1-.9 3-2 3V6h2v2z"/></svg><span>UX</span></span>
+            <span class="sc-item active" title="INN"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18 4V2H6v2H2v4c0 2.76 2.24 5 5 5h.17A6.01 6.01 0 0 0 11 16.92V19H8v2h8v-2h-3v-2.08A6.01 6.01 0 0 0 16.83 13H17c2.76 0 5-2.24 5-5V4h-4zM4 8V6h2v5c-1.1 0-2-.9-2-3zm16 0c0 2.1-.9 3-2 3V6h2v2z"/></svg><span>INN</span></span>
+            <span class="sc-sep">|</span>
+            <span class="sc-panel">SCORE <strong>8.70</strong></span>
           </div>
         </div>
       </article>
