@@ -191,7 +191,7 @@
   .hero-thumb {
     width: 100%;
     aspect-ratio: 5 / 2;
-    background: #092742;
+    background: #ECE6D8;
     overflow: hidden;
     box-shadow: 0 28px 60px -28px rgba(26, 26, 26, 0.36);
     cursor: pointer;
@@ -910,131 +910,81 @@
         <div class="hero-date">FEATURED STYLE · 2026 DEC 30</div>
         <div class="hero-upper">
           <div class="hero-thumb" id="hero-open" role="button" tabindex="0" aria-label="查看今日精选风格">
-            <svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工程蓝图与剖面微缩风">
+            <svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="尺度对撞与手工拼贴风">
           <defs>
-            <radialGradient id="hero_bp-glow" cx="46%" cy="50%" r="65%">
-              <stop offset="0%" stop-color="#175182"/>
-              <stop offset="100%" stop-color="#092742"/>
-            </radialGradient>
-            <pattern id="hero_bp-grid-sm" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M20 0 L0 0 0 20" fill="none" stroke="#9BD0FF" stroke-width="0.45" opacity="0.2"/>
+            <filter id="hero_col-wobble" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="noise"/>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <pattern id="hero_col-halftone" width="10" height="10" patternUnits="userSpaceOnUse">
+              <circle cx="5" cy="5" r="2.2" fill="#111111" opacity="0.22"/>
             </pattern>
-            <pattern id="hero_bp-grid-lg" width="100" height="100" patternUnits="userSpaceOnUse">
-              <rect width="100" height="100" fill="url(#hero_bp-grid-sm)"/>
-              <path d="M100 0 L0 0 0 100" fill="none" stroke="#BCE0FF" stroke-width="0.9" opacity="0.32"/>
-            </pattern>
-            <pattern id="hero_bp-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="8" stroke="#7AD7F0" stroke-width="1.3" opacity="0.55"/>
-            </pattern>
-            <pattern id="hero_bp-hatch-amber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-              <line x1="0" y1="0" x2="0" y2="8" stroke="#FBBF24" stroke-width="1.2" opacity="0.65"/>
+            <pattern id="hero_col-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M28 0 L0 0 0 28" fill="none" stroke="#111111" stroke-width="0.6" opacity="0.12"/>
             </pattern>
           </defs>
 
-          <!-- Cyanotype drafting ground -->
-          <rect width="1000" height="400" fill="url(#hero_bp-glow)"/>
-          <rect width="1000" height="400" fill="url(#hero_bp-grid-lg)"/>
+          <!-- Textured newsprint base -->
+          <rect width="1000" height="400" fill="#ECE6D8"/>
+          <rect width="1000" height="400" fill="url(#hero_col-grid)"/>
 
-          <!-- Technical frame -->
-          <rect x="20" y="20" width="960" height="360" fill="none" stroke="#D8EEFF" stroke-width="1.6"/>
-          <rect x="25" y="25" width="950" height="350" fill="none" stroke="#D8EEFF" stroke-width="0.6" opacity="0.7"/>
+          <!-- Bleeding brutalist color blocks -->
+          <polygon points="0,0 385,0 310,400 0,400" fill="#1D4ED8"/>
+          <polygon points="735,0 1000,0 1000,400 660,400" fill="#F59E0B"/>
+          <circle cx="670" cy="215" r="148" fill="url(#hero_col-halftone)"/>
 
-          <!-- Coordinate ticks -->
-          <g font-family="monospace" font-size="9" fill="#B8DCFF" opacity="0.7">
-            <text x="100" y="37">A1</text><text x="260" y="37">A2</text>
-            <text x="420" y="37">A3</text><text x="580" y="37">A4</text>
-            <text x="740" y="37">A5</text><text x="900" y="37">A6</text>
+          <!-- Torn paper diagonal strip -->
+          <polygon points="295,0 326,0 316,28 330,62 310,98 324,136 302,175 318,214 298,256 312,298 289,338 302,374 282,400 264,400 278,368 268,326 284,284 272,242 290,200 276,158 296,116 284,72 302,36"
+                   fill="#FAF7F0" stroke="#111111" stroke-width="1"/>
+
+          <!-- Monumental bleeding typography (Concrete Poetry) -->
+          <text x="16" y="290" font-family="Impact, 'Arial Black', sans-serif" font-size="250" font-weight="900" letter-spacing="-8" fill="#111111" opacity="0.18">05</text>
+          <text x="34" y="216" font-family="Impact, 'Arial Black', sans-serif" font-size="146" font-weight="900" letter-spacing="-5" fill="#FAF7F0">RAW</text>
+          <text x="32" y="324" font-family="'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="66" font-weight="900" letter-spacing="2" fill="#FACC15" stroke="#111111" stroke-width="2">打破网格</text>
+
+          <!-- Tilted Collage / Polaroid Frame -->
+          <g transform="translate(556, 56) rotate(4)">
+            <!-- Hard offset shadow -->
+            <rect x="8" y="8" width="234" height="256" fill="#111111"/>
+            <rect x="0" y="0" width="234" height="256" fill="#FAF7F0" stroke="#111111" stroke-width="2.5"/>
+            <!-- Artwork inside polaroid -->
+            <rect x="16" y="16" width="202" height="178" fill="#E11D48" stroke="#111111" stroke-width="2"/>
+            <circle cx="117" cy="105" r="56" fill="#FAF7F0" stroke="#111111" stroke-width="2.5"/>
+            <polygon points="117,58 158,136 76,136" fill="#111111"/>
+            <line x1="28" y1="168" x2="206" y2="38" stroke="#FACC15" stroke-width="4" filter="url(#hero_col-wobble)"/>
+            <!-- Caption -->
+            <text x="16" y="226" font-family="monospace" font-size="12" font-weight="bold" fill="#111111">CUT #05 // COLLAGE</text>
+            <text x="16" y="244" font-family="monospace" font-size="10" fill="#52525B">NO ROUNDED CARDS.</text>
           </g>
 
-          <!-- Center axis dashed line -->
-          <line x1="56" y1="196" x2="940" y2="196" stroke="#7AD7F0" stroke-width="0.9" stroke-dasharray="12 5 2 5" opacity="0.65"/>
-
-          <!-- Horizontal Cutaway Orbital Rocket -->
-          <g transform="translate(86, 134)">
-            <!-- Exhaust nozzle -->
-            <path d="M0 30 L52 44 L52 80 L0 94 Z" fill="rgba(122,215,240,0.08)" stroke="#E6F4FF" stroke-width="1.8"/>
-            <line x1="16" y1="35" x2="16" y2="89" stroke="#7AD7F0" stroke-width="0.9"/>
-            <line x1="34" y1="40" x2="34" y2="84" stroke="#7AD7F0" stroke-width="0.9"/>
-
-            <!-- Engine thrust plumes (schematic arcs) -->
-            <path d="M-2 46 Q-32 62 -2 78" fill="none" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="3 3"/>
-            <path d="M-2 36 Q-46 62 -2 88" fill="none" stroke="#FBBF24" stroke-width="0.8" opacity="0.6"/>
-
-            <!-- Main fuselage outer hull -->
-            <path d="M52 24 L592 24 Q678 24 726 62 Q678 100 592 100 L52 100 Z" fill="rgba(9,39,66,0.55)" stroke="#E6F4FF" stroke-width="2.2"/>
-
-            <!-- Tail fins -->
-            <path d="M58 24 L112 24 L74 -22 L52 -22 Z" fill="rgba(122,215,240,0.12)" stroke="#E6F4FF" stroke-width="1.6"/>
-            <path d="M58 100 L112 100 L74 146 L52 146 Z" fill="rgba(122,215,240,0.12)" stroke="#E6F4FF" stroke-width="1.6"/>
-
-            <!-- Section 1: RP-1 Fuel Tank (26%) -->
-            <rect x="64" y="32" width="154" height="60" rx="6" fill="url(#hero_bp-hatch-amber)" stroke="#FBBF24" stroke-width="1.4"/>
-            <text x="141" y="66" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#FEF3C7">RP-1 · 26%</text>
-
-            <!-- Bulkhead -->
-            <line x1="230" y1="24" x2="230" y2="100" stroke="#E6F4FF" stroke-width="1.6"/>
-
-            <!-- Section 2: LOX Oxidizer Tank (64%) -->
-            <rect x="242" y="32" width="286" height="60" rx="10" fill="url(#hero_bp-hatch)" stroke="#7AD7F0" stroke-width="1.5"/>
-            <text x="385" y="66" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#E6F4FF">LOX PROPELLANT · 64%</text>
-
-            <!-- Internal baffle ribs -->
-            <line x1="312" y1="32" x2="312" y2="92" stroke="#7AD7F0" stroke-width="0.9" stroke-dasharray="4 4"/>
-            <line x1="456" y1="32" x2="456" y2="92" stroke="#7AD7F0" stroke-width="0.9" stroke-dasharray="4 4"/>
-
-            <!-- Section 3: Payload fairing (10%) -->
-            <line x1="542" y1="24" x2="542" y2="100" stroke="#E6F4FF" stroke-width="1.6"/>
-            <rect x="556" y="42" width="66" height="40" fill="rgba(255,255,255,0.12)" stroke="#E6F4FF" stroke-width="1.3"/>
-            <line x1="556" y1="42" x2="622" y2="82" stroke="#7AD7F0" stroke-width="0.8"/>
-            <line x1="622" y1="42" x2="556" y2="82" stroke="#7AD7F0" stroke-width="0.8"/>
-            <circle cx="654" cy="62" r="10" fill="none" stroke="#FBBF24" stroke-width="1.4"/>
-            <circle cx="654" cy="62" r="3" fill="#FBBF24"/>
+          <!-- Semi-transparent masking / washi tape -->
+          <g transform="translate(618, 38) rotate(-12)">
+            <rect x="0" y="0" width="96" height="26" fill="#FDE047" opacity="0.82" stroke="#111111" stroke-width="1"/>
+          </g>
+          <g transform="translate(742, 282) rotate(22)">
+            <rect x="0" y="0" width="84" height="24" fill="#38BDF8" opacity="0.8" stroke="#111111" stroke-width="1"/>
           </g>
 
-          <!-- Dimension lines (top) -->
-          <g stroke="#B8DCFF" stroke-width="1" fill="#B8DCFF" font-family="monospace" font-size="10">
-            <line x1="138" y1="86" x2="812" y2="86"/>
-            <line x1="138" y1="78" x2="138" y2="148" stroke-dasharray="3 3" opacity="0.6"/>
-            <line x1="812" y1="78" x2="812" y2="188" stroke-dasharray="3 3" opacity="0.6"/>
-            <polygon points="138,86 146,82 146,90"/>
-            <polygon points="812,86 804,82 804,90"/>
-            <rect x="405" y="76" width="140" height="19" fill="#0E385C"/>
-            <text x="475" y="89" text-anchor="middle" fill="#E6F4FF" letter-spacing="1">L = 68.4 m (1:250)</text>
+          <!-- Hand-drawn wobbly marker arrow & scribble -->
+          <g filter="url(#hero_col-wobble)" fill="none" stroke="#111111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M362 128 C422 92, 488 104, 538 144"/>
+            <path d="M518 142 L541 147 L536 124"/>
+            <!-- Doodle star -->
+            <path d="M884 72 L892 98 L918 92 L898 108 L912 132 L886 118 L864 134 L874 108 L852 94 L878 96 Z" fill="#FAF7F0" stroke-width="3"/>
           </g>
 
-          <!-- Callout leader lines -->
-          <g font-family="monospace" font-size="10" fill="#E6F4FF">
-            <!-- 01 -->
-            <circle cx="110" cy="176" r="3.5" fill="#FBBF24"/>
-            <polyline points="110,176 74,98 52,98" fill="none" stroke="#FBBF24" stroke-width="1"/>
-            <text x="48" y="92" fill="#FBBF24">01 NOZZLE</text>
-            <!-- 02 -->
-            <circle cx="228" cy="226" r="3.5" fill="#FBBF24"/>
-            <polyline points="228,226 228,296 184,296" fill="none" stroke="#B8DCFF" stroke-width="1"/>
-            <text x="58" y="300">02 STAGE-I FUEL (26%)</text>
-            <text x="58" y="315" fill="#9BD0FF" opacity="0.8">MASS RATIO 1 : 2.46</text>
-            <!-- 03 -->
-            <circle cx="472" cy="226" r="3.5" fill="#7AD7F0"/>
-            <polyline points="472,226 472,312 430,312" fill="none" stroke="#B8DCFF" stroke-width="1"/>
-            <text x="275" y="316">03 CRYOGENIC LOX CORE</text>
-            <text x="275" y="331" fill="#9BD0FF" opacity="0.8">TEMP: -183°C / 4.2 BAR</text>
-            <!-- 04 -->
-            <circle cx="672" cy="176" r="3.5" fill="#7AD7F0"/>
-            <polyline points="672,176 706,120 752,120" fill="none" stroke="#B8DCFF" stroke-width="1"/>
-            <text x="758" y="124">04 PAYLOAD BAY</text>
-            <text x="758" y="139" fill="#9BD0FF" opacity="0.8">10% VOLUME · MAX 22t</text>
+          <!-- Punchy tilted sticker badge -->
+          <g transform="translate(358, 232) rotate(-6)">
+            <rect x="5" y="5" width="138" height="58" fill="#111111"/>
+            <rect x="0" y="0" width="138" height="58" fill="#FAF7F0" stroke="#111111" stroke-width="3"/>
+            <text x="69" y="25" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#E11D48" letter-spacing="1.2">ISSUE · 2026</text>
+            <text x="69" y="46" text-anchor="middle" font-family="Impact, sans-serif" font-size="21" fill="#111111" letter-spacing="1">ANTI-SLOP</text>
           </g>
 
-          <!-- Bottom-right Title Block -->
-          <g transform="translate(658, 286)">
-            <rect x="0" y="0" width="302" height="74" fill="#08223A" stroke="#D8EEFF" stroke-width="1.3"/>
-            <line x1="0" y1="30" x2="302" y2="30" stroke="#D8EEFF" stroke-width="0.9"/>
-            <line x1="196" y1="30" x2="196" y2="74" stroke="#D8EEFF" stroke-width="0.9"/>
-            <text x="12" y="21" font-family="monospace" font-size="12.5" font-weight="bold" letter-spacing="1.5" fill="#E6F4FF">ORBITAL CUTAWAY · LV-09</text>
-            <text x="12" y="49" font-family="monospace" font-size="9.5" fill="#9BD0FF">DWG NO. BP-520-REV3</text>
-            <text x="12" y="65" font-family="monospace" font-size="9.5" fill="#9BD0FF">PROJECTION: 3RD ANGLE</text>
-            <text x="208" y="49" font-family="monospace" font-size="9.5" fill="#FBBF24">SCALE 1:250</text>
-            <text x="208" y="65" font-family="monospace" font-size="9.5" fill="#E6F4FF">SHEET 1 / 1</text>
+          <!-- Right edge brutalist label -->
+          <g transform="translate(946, 356)" text-anchor="end">
+            <text x="0" y="-22" font-family="monospace" font-size="11" font-weight="bold" fill="#111111" letter-spacing="1.2">SCALE CONTRAST</text>
+            <text x="0" y="0" font-family="monospace" font-size="11" font-weight="bold" fill="#111111" letter-spacing="1.2">TAPE + TORN PAPER</text>
           </g>
         </svg>
           </div>
@@ -1045,15 +995,15 @@
               <text x="50" y="47" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1.5" fill="#1A1A1A">STYLE</text>
               <text x="50" y="61" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="#595550">OF DAY</text>
             </svg>
-            <h1 class="hero-title">工程蓝图与剖面微缩风</h1>
-            <div class="hero-agency">技术与数据</div>
-            <div class="hero-country">PURE CODE · PLATE 02</div>
+            <h1 class="hero-title">尺度对撞与手工拼贴风</h1>
+            <div class="hero-agency">插画与手作</div>
+            <div class="hero-country">PURE CODE · PLATE 05</div>
           </div>
         </div>
 
         <div class="hero-scores">
           <div class="scores-top">
-            <p class="scores-quote">“工程蓝图与机械剖面风，5:2宽幅，氰版蓝底(#092742)叠加精密坐标网格。水平火箭剖面线稿，45°斜线填充表现燃料仓真实比例(26%/64%/10%)，带尺寸标注箭头、编号引出线与右下角工程图框，克制黄青双色高亮。”</p>
+            <p class="scores-quote">“尺度对撞与手工拼贴风，5:2宽幅，米白新闻纸底(#ECE6D8)，出血斜切钴蓝与琥珀色块，锯齿撕纸分隔条，斜贴拍立得几何画框与半透明胶带，手绘抖动黑色马克笔箭头与贴纸徽章，打破规整网格。”</p>
             <button class="lav-btn" id="hero-copy-prompt" type="button">COPY PROMPT →</button>
           </div>
           <div class="scores-rings">
@@ -1065,7 +1015,7 @@
               </svg>
               <div class="ring-meta">
                 <span class="ring-label">UI Design</span>
-                <span class="ring-val">9.50</span>
+                <span class="ring-val">8.60</span>
                 <span class="ring-sub">PURE SVG</span>
               </div>
             </div>
@@ -1077,7 +1027,7 @@
               </svg>
               <div class="ring-meta">
                 <span class="ring-label">UX Clarity</span>
-                <span class="ring-val">8.70</span>
+                <span class="ring-val">9.20</span>
                 <span class="ring-sub">5:2 PLATE</span>
               </div>
             </div>
@@ -1089,12 +1039,12 @@
               </svg>
               <div class="ring-meta">
                 <span class="ring-label">Innovation</span>
-                <span class="ring-val">9.00</span>
+                <span class="ring-val">8.10</span>
                 <span class="ring-sub">NO GEN AI</span>
               </div>
             </div>
             <div class="score-summary">
-              <strong>9.07</strong>
+              <strong>8.63</strong>
               <span>Style Score</span>
             </div>
           </div>
@@ -5222,8 +5172,8 @@
   });
 
   // Hero actions
-  document.getElementById('hero-open').addEventListener('click', () => openDetail('2'));
-  document.getElementById('hero-copy-prompt').addEventListener('click', () => copyText(ITEMS['2'].prompt));
+  document.getElementById('hero-open').addEventListener('click', () => openDetail('5'));
+  document.getElementById('hero-copy-prompt').addEventListener('click', () => copyText(ITEMS['5'].prompt));
 
   // Cards click & favorite
   allCards.forEach(card => {
