@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>STYLE INDEX · 70 种纯代码视觉风格图鉴</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5 L39.8 22.8 L59 24.7 L44.5 37.5 L48.7 56.5 L32 46.6 L15.3 56.5 L19.5 37.5 L5 24.7 L24.2 22.8 Z' fill='%23FACC15' stroke='%23181613' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -116,6 +117,7 @@
   .brand {
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     padding: 6px 14px;
     text-decoration: none;
     background: #111111;
@@ -127,6 +129,13 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
+  }
+
+  .brand-star {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: block;
   }
 
   .site-header.scrolled .brand {
@@ -1113,7 +1122,7 @@
   <!-- Fixed Header -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top">STYLE INDEX</a>
+      <a class="brand" href="#top"><svg class="brand-star" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 L39.8 22.8 L59 24.7 L44.5 37.5 L48.7 56.5 L32 46.6 L15.3 56.5 L19.5 37.5 L5 24.7 L24.2 22.8 Z" fill="#FACC15" stroke="#181613" stroke-width="4" stroke-linejoin="round"/></svg><span>STYLE INDEX</span></a>
       <div class="header-pills">
         <a class="nav-pill hide-xs" href="#archive">全部 70</a>
         <button class="nav-pill" id="menu-open" type="button">分类 ⌄</button>
