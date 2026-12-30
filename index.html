@@ -194,7 +194,7 @@
 
   .hero-thumb {
     width: 100%;
-    aspect-ratio: 5 / 2;
+    aspect-ratio: 16 / 10;
     background: #ECE6D8;
     overflow: hidden;
     box-shadow: 0 28px 60px -28px rgba(26, 26, 26, 0.36);
@@ -218,13 +218,13 @@
     padding-top: 8px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
   .hero-seal {
-    width: 82px;
-    height: 82px;
-    margin-bottom: 4px;
+    width: 78px;
+    height: 78px;
+    margin-bottom: 2px;
   }
 
   .hero-title {
@@ -251,28 +251,28 @@
     text-transform: uppercase;
   }
 
-  /* Right-indented staggered warm beige panel (starts ~22% from left, flush right) */
+  /* Right-indented staggered warm beige panel — compact beneath the tall 16:10 hero */
   .hero-scores {
     position: relative;
     z-index: 1;
     width: 78%;
     margin-left: auto;
-    margin-top: -92px;
+    margin-top: -190px;
     background: var(--surface);
-    padding: 40px 48px 44px;
+    padding: 32px 44px 34px;
     display: flex;
     flex-direction: column;
-    gap: 44px;
+    gap: 36px;
   }
 
   /* Quote + CTA pushed strictly to the RIGHT column next to the overlapping thumbnail */
   .scores-top {
     margin-left: 52%;
-    min-height: 108px;
+    min-height: 148px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 16px;
   }
 
@@ -931,83 +931,69 @@
         <div class="hero-date">FEATURED STYLE · 2026 DEC 30</div>
         <div class="hero-upper">
           <div class="hero-thumb" id="hero-open" role="button" tabindex="0" aria-label="查看今日精选风格">
-            <svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="尺度对撞与手工拼贴风">
-          <defs>
-            <filter id="hero_col-wobble" x="-5%" y="-5%" width="110%" height="110%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="noise"/>
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
-            </filter>
-            <pattern id="hero_col-halftone" width="10" height="10" patternUnits="userSpaceOnUse">
-              <circle cx="5" cy="5" r="2.2" fill="#111111" opacity="0.22"/>
-            </pattern>
-            <pattern id="hero_col-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-              <path d="M28 0 L0 0 0 28" fill="none" stroke="#111111" stroke-width="0.6" opacity="0.12"/>
-            </pattern>
-          </defs>
-
-          <!-- Textured newsprint base -->
-          <rect width="1000" height="400" fill="#ECE6D8"/>
-          <rect width="1000" height="400" fill="url(#hero_col-grid)"/>
-
-          <!-- Bleeding brutalist color blocks -->
-          <polygon points="0,0 385,0 310,400 0,400" fill="#1D4ED8"/>
-          <polygon points="735,0 1000,0 1000,400 660,400" fill="#F59E0B"/>
-          <circle cx="670" cy="215" r="148" fill="url(#hero_col-halftone)"/>
-
-          <!-- Torn paper diagonal strip -->
-          <polygon points="295,0 326,0 316,28 330,62 310,98 324,136 302,175 318,214 298,256 312,298 289,338 302,374 282,400 264,400 278,368 268,326 284,284 272,242 290,200 276,158 296,116 284,72 302,36"
-                   fill="#FAF7F0" stroke="#111111" stroke-width="1"/>
-
-          <!-- Monumental bleeding typography (Concrete Poetry) -->
-          <text x="16" y="290" font-family="Impact, 'Arial Black', sans-serif" font-size="250" font-weight="900" letter-spacing="-8" fill="#111111" opacity="0.18">05</text>
-          <text x="34" y="216" font-family="Impact, 'Arial Black', sans-serif" font-size="146" font-weight="900" letter-spacing="-5" fill="#FAF7F0">RAW</text>
-          <text x="32" y="324" font-family="'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="66" font-weight="900" letter-spacing="2" fill="#FACC15" stroke="#111111" stroke-width="2">打破网格</text>
-
-          <!-- Tilted Collage / Polaroid Frame -->
-          <g transform="translate(556, 56) rotate(4)">
-            <!-- Hard offset shadow -->
-            <rect x="8" y="8" width="234" height="256" fill="#111111"/>
-            <rect x="0" y="0" width="234" height="256" fill="#FAF7F0" stroke="#111111" stroke-width="2.5"/>
-            <!-- Artwork inside polaroid -->
-            <rect x="16" y="16" width="202" height="178" fill="#E11D48" stroke="#111111" stroke-width="2"/>
-            <circle cx="117" cy="105" r="56" fill="#FAF7F0" stroke="#111111" stroke-width="2.5"/>
-            <polygon points="117,58 158,136 76,136" fill="#111111"/>
-            <line x1="28" y1="168" x2="206" y2="38" stroke="#FACC15" stroke-width="4" filter="url(#hero_col-wobble)"/>
-            <!-- Caption -->
-            <text x="16" y="226" font-family="monospace" font-size="12" font-weight="bold" fill="#111111">CUT #05 // COLLAGE</text>
-            <text x="16" y="244" font-family="monospace" font-size="10" fill="#52525B">NO ROUNDED CARDS.</text>
-          </g>
-
-          <!-- Semi-transparent masking / washi tape -->
-          <g transform="translate(618, 38) rotate(-12)">
-            <rect x="0" y="0" width="96" height="26" fill="#FDE047" opacity="0.82" stroke="#111111" stroke-width="1"/>
-          </g>
-          <g transform="translate(742, 282) rotate(22)">
-            <rect x="0" y="0" width="84" height="24" fill="#38BDF8" opacity="0.8" stroke="#111111" stroke-width="1"/>
-          </g>
-
-          <!-- Hand-drawn wobbly marker arrow & scribble -->
-          <g filter="url(#hero_col-wobble)" fill="none" stroke="#111111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M362 128 C422 92, 488 104, 538 144"/>
-            <path d="M518 142 L541 147 L536 124"/>
-            <!-- Doodle star -->
-            <path d="M884 72 L892 98 L918 92 L898 108 L912 132 L886 118 L864 134 L874 108 L852 94 L878 96 Z" fill="#FAF7F0" stroke-width="3"/>
-          </g>
-
-          <!-- Punchy tilted sticker badge -->
-          <g transform="translate(358, 232) rotate(-6)">
-            <rect x="5" y="5" width="138" height="58" fill="#111111"/>
-            <rect x="0" y="0" width="138" height="58" fill="#FAF7F0" stroke="#111111" stroke-width="3"/>
-            <text x="69" y="25" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#E11D48" letter-spacing="1.2">ISSUE · 2026</text>
-            <text x="69" y="46" text-anchor="middle" font-family="Impact, sans-serif" font-size="21" fill="#111111" letter-spacing="1">ANTI-SLOP</text>
-          </g>
-
-          <!-- Right edge brutalist label -->
-          <g transform="translate(946, 356)" text-anchor="end">
-            <text x="0" y="-22" font-family="monospace" font-size="11" font-weight="bold" fill="#111111" letter-spacing="1.2">SCALE CONTRAST</text>
-            <text x="0" y="0" font-family="monospace" font-size="11" font-weight="bold" fill="#111111" letter-spacing="1.2">TAPE + TORN PAPER</text>
-          </g>
-        </svg>
+            <svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="尺度对撞与手工拼贴风">
+  <defs>
+    <filter id="hcol-wobble" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hcol-halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2.6" fill="#111111" opacity="0.22"/>
+    </pattern>
+    <pattern id="hcol-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 L0 0 0 32" fill="none" stroke="#111111" stroke-width="0.7" opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="625" fill="#ECE6D8"/>
+  <rect width="1000" height="625" fill="url(#hcol-grid)"/>
+  <!-- Bleeding diagonal cobalt & amber blocks -->
+  <polygon points="0,0 410,0 320,625 0,625" fill="#1D4ED8"/>
+  <polygon points="725,0 1000,0 1000,625 635,625" fill="#F59E0B"/>
+  <circle cx="660" cy="335" r="195" fill="url(#hcol-halftone)"/>
+  <!-- Torn paper diagonal strip -->
+  <polygon points="300,0 338,0 324,44 342,96 318,154 334,212 310,272 326,332 302,394 318,458 294,518 310,574 288,625 264,625 280,572 268,512 288,452 272,390 296,328 278,268 302,208 286,150 308,92 292,40"
+           fill="#FAF7F0" stroke="#111111" stroke-width="1.2"/>
+  <!-- Monumental display typography -->
+  <text x="16" y="420" font-family="Impact, 'Arial Black', sans-serif" font-size="310" font-weight="900" letter-spacing="-10" fill="#111111" opacity="0.16">05</text>
+  <text x="38" y="290" font-family="Impact, 'Arial Black', sans-serif" font-size="168" font-weight="900" letter-spacing="-6" fill="#FAF7F0">RAW</text>
+  <text x="40" y="438" font-family="'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="76" font-weight="900" letter-spacing="2" fill="#FACC15" stroke="#111111" stroke-width="2.2">打破网格</text>
+  <text x="44" y="512" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="bold" letter-spacing="3" fill="#FAF7F0" opacity="0.9">CONCRETE POETRY · 2026</text>
+  <!-- Tilted Polaroid Collage Frame -->
+  <g transform="translate(535, 118) rotate(5)">
+    <rect x="12" y="12" width="290" height="328" fill="#111111"/>
+    <rect x="0" y="0" width="290" height="328" fill="#FAF7F0" stroke="#111111" stroke-width="3"/>
+    <rect x="20" y="20" width="250" height="228" fill="#E11D48" stroke="#111111" stroke-width="2.4"/>
+    <circle cx="145" cy="134" r="72" fill="#FAF7F0" stroke="#111111" stroke-width="3"/>
+    <polygon points="145,74 198,174 92,174" fill="#111111"/>
+    <line x1="36" y1="212" x2="254" y2="50" stroke="#FACC15" stroke-width="5" filter="url(#hcol-wobble)"/>
+    <text x="20" y="286" font-family="monospace" font-size="15" font-weight="bold" fill="#111111">CUT #05 // COLLAGE</text>
+    <text x="20" y="308" font-family="monospace" font-size="12" fill="#52525B">NO ROUNDED CARDS.</text>
+  </g>
+  <!-- Masking tape -->
+  <g transform="translate(612, 92) rotate(-13)">
+    <rect width="118" height="32" fill="#FDE047" opacity="0.86" stroke="#111111" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(762, 404) rotate(22)">
+    <rect width="102" height="28" fill="#38BDF8" opacity="0.84" stroke="#111111" stroke-width="1.2"/>
+  </g>
+  <!-- Hand-drawn wobbly marker arrow & star -->
+  <g filter="url(#hcol-wobble)" fill="none" stroke="#111111" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M362 198 C422 148, 482 158, 526 206"/>
+    <path d="M502 204 L529 209 L524 182"/>
+    <path d="M884 102 L894 134 L928 128 L902 150 L918 182 L886 164 L858 184 L870 150 L844 132 L876 134 Z" fill="#FAF7F0" stroke-width="3.5"/>
+  </g>
+  <!-- Punchy tilted sticker badge -->
+  <g transform="translate(362, 356) rotate(-7)">
+    <rect x="6" y="6" width="164" height="68" fill="#111111"/>
+    <rect width="164" height="68" fill="#FAF7F0" stroke="#111111" stroke-width="3.5"/>
+    <text x="82" y="29" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#E11D48" letter-spacing="1.5">ISSUE · 2026</text>
+    <text x="82" y="54" text-anchor="middle" font-family="Impact, sans-serif" font-size="26" fill="#111111" letter-spacing="1">ANTI-SLOP</text>
+  </g>
+  <g transform="translate(946, 560)" text-anchor="end">
+    <text x="0" y="-26" font-family="monospace" font-size="13" font-weight="bold" fill="#111111" letter-spacing="1.5">SCALE CONTRAST</text>
+    <text x="0" y="0" font-family="monospace" font-size="13" font-weight="bold" fill="#111111" letter-spacing="1.5">TAPE + TORN PAPER</text>
+  </g>
+</svg>
           </div>
           <div class="hero-side">
             <svg class="hero-seal" viewBox="0 0 100 100" aria-hidden="true">
