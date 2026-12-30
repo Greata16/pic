@@ -435,19 +435,44 @@
   }
 
   @media (max-width: 680px) {
-    .topbar-inner, .hero-inner, .filter-inner, .main {
+    .topbar {
+      height: auto;
+      position: static;
+    }
+    .topbar-inner {
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      gap: 10px;
+    }
+    .search-wrap {
+      order: 3;
+      flex: 1 1 100%;
+      max-width: none;
+    }
+    .filter-bar {
+      top: 0;
+    }
+    .filter-inner {
+      flex-wrap: wrap;
+      padding: 10px 18px;
+      gap: 10px;
+    }
+    .hero-inner, .main {
       padding-left: 18px;
       padding-right: 18px;
     }
     .grid {
       flex-direction: column;
+      align-items: stretch;
     }
-    .search-wrap {
-      max-width: none;
+    .masonry-col {
+      width: 100%;
     }
     .filter-right {
       border-left: none;
       padding-left: 0;
+      width: 100%;
+      justify-content: space-between;
     }
   }
 
