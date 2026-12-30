@@ -11,8 +11,8 @@
     --surface: #FFFFFF;
     --surface-2: #EBEBEA;
     --ink: #111111;
-    --ink-2: #4D4D4D;
-    --ink-3: #767676;
+    --ink-2: #4A4A4A;
+    --ink-3: #666666;
     --line: #D6D6D4;
     --line-strong: #111111;
     --accent: #D4231A;
@@ -29,11 +29,14 @@
     --sp-12: 48px;
     --sp-16: 64px;
 
-    /* Typography */
+    /* Strict 3-size body scale + 2 font families max (mono only in editable prompt box) */
+    --text-lg: 15px;
+    --text-body: 13.5px;
+    --text-sm: 13px;
     --font-sans: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
     --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
 
-    /* Layout Tokens — fluid edge-anchored Swiss margins (matches reference edge rhythm) */
+    /* Layout Tokens — fluid edge-anchored Swiss margins */
     --header-h: 64px;
     --control-h: 36px;
     --container-max: 100%;
@@ -45,8 +48,8 @@
     --surface: #161616;
     --surface-2: #222222;
     --ink: #F2F2F2;
-    --ink-2: #A6A6A6;
-    --ink-3: #737373;
+    --ink-2: #B3B3B3;
+    --ink-3: #8E8E8E;
     --line: #2C2C2C;
     --line-strong: #F2F2F2;
     --accent: #E04A42;
@@ -66,9 +69,20 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-variant-numeric: tabular-nums;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   :focus-visible {
@@ -125,16 +139,13 @@
   }
 
   .brand-name {
-    font-size: 14px;
-    font-weight: 650;
-    letter-spacing: -0.01em;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   .brand-sub {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.1em;
-    color: var(--ink-3);
+    display: none;
   }
 
   /* Search */
@@ -155,14 +166,14 @@
 
   .search-input {
     width: 100%;
-    height: 36px;
+    height: var(--control-h);
     padding: 0 34px 0 36px;
     border-radius: 0;
     border: 1px solid var(--line);
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: var(--text-sm);
     outline: none;
     transition: border-color 0.2s ease, background 0.2s ease;
   }
@@ -214,7 +225,7 @@
     background: var(--surface);
     color: var(--ink-2);
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
     cursor: pointer;
     display: inline-flex;
@@ -247,13 +258,13 @@
   }
 
   .fav-count {
-    font-family: var(--font-mono);
-    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm);
     color: var(--accent);
     font-weight: 600;
   }
 
-  /* Asymmetric Editorial Hero Spread */
+  /* Compact Swiss Masthead — opens directly with H1, no kicker or stat bar */
   .hero {
     border-bottom: 1px solid var(--line);
     background-image:
@@ -265,9 +276,9 @@
   .hero-inner {
     max-width: var(--container-max);
     margin: 0 auto;
-    padding: var(--sp-12) var(--container-pad);
+    padding: var(--sp-8) var(--container-pad) var(--sp-8);
     display: grid;
-    grid-template-columns: 1.85fr 1fr;
+    grid-template-columns: 1.75fr 1fr;
     align-items: end;
     gap: var(--sp-12);
   }
@@ -275,8 +286,8 @@
   @media (max-width: 900px) {
     .hero-inner {
       grid-template-columns: 1fr;
-      gap: 28px;
-      padding: 40px 20px 36px;
+      gap: 16px;
+      padding: var(--sp-6) var(--container-pad);
     }
   }
 
@@ -284,70 +295,23 @@
     max-width: none;
   }
 
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-    color: var(--ink-3);
-    margin-bottom: 16px;
-  }
-
-  .hero-tag::before {
-    content: "";
-    width: 20px;
-    height: 3px;
-    background: var(--accent);
-  }
-
   .hero h1 {
-    font-size: clamp(40px, 5vw, 68px);
+    font-size: clamp(34px, 4.4vw, 56px);
     font-weight: 700;
     letter-spacing: -0.04em;
-    line-height: 1.02;
+    line-height: 1.05;
     color: var(--ink);
   }
 
   .hero-right {
     border-top: 2px solid var(--ink);
-    padding-top: var(--sp-4);
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-4);
+    padding-top: var(--sp-3);
   }
 
   .hero-desc {
-    margin-top: 0;
-    font-size: 13.5px;
-    line-height: 1.65;
+    font-size: var(--text-body);
+    line-height: 1.6;
     color: var(--ink-2);
-  }
-
-  .hero-index-stamp {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: var(--ink-3);
-  }
-
-  .hero-index-stamp strong {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-  }
-
-  .hero-index-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    display: inline-block;
-    transform: translateY(-2px);
   }
 
   /* Sticky Category Filter Bar */
@@ -383,14 +347,14 @@
   }
 
   .tab {
-    height: 32px;
-    padding: 0 12px;
+    height: var(--control-h);
+    padding: 0 var(--sp-3);
     border-radius: 0;
     border: 1px solid transparent;
     background: transparent;
     color: var(--ink-2);
     font-family: var(--font-sans);
-    font-size: 12.5px;
+    font-size: var(--text-sm);
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
@@ -408,37 +372,37 @@
   }
 
   .tab-n {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm);
     opacity: 0.72;
-    margin-left: 3px;
+    margin-left: 4px;
   }
 
   .filter-right {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding-left: 14px;
+    gap: var(--sp-3);
+    padding-left: var(--sp-4);
     border-left: 1px solid var(--line);
     flex-shrink: 0;
   }
 
   .result-count {
-    font-family: var(--font-mono);
-    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm);
     color: var(--ink-3);
     white-space: nowrap;
   }
 
   .sort-select {
-    height: 32px;
-    padding: 0 8px;
+    height: var(--control-h);
+    padding: 0 10px;
     border-radius: 0;
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: 11px;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
     outline: none;
     cursor: pointer;
   }
@@ -519,27 +483,6 @@
     transition: border-color 0.2s ease;
   }
 
-  .card-ratio {
-    position: absolute;
-    top: 0;
-    right: 0;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    color: var(--ink);
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    border-left: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 3px 6px;
-    opacity: 0;
-    transition: opacity 0.18s ease;
-  }
-
-  .card:hover .card-ratio {
-    opacity: 1;
-  }
-
   .card:hover .card-media {
     border-color: var(--ink);
   }
@@ -550,31 +493,17 @@
     height: 100%;
   }
 
-  .card-idx {
-    position: absolute;
-    top: 0;
-    left: 0;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: #FFFFFF;
-    background: var(--ink);
-    padding: 3px 7px;
-    border-radius: 0;
-  }
-
   .card-hover-pill {
     position: absolute;
     right: 0;
     bottom: 0;
-    font-family: var(--font-mono);
-    font-size: 10px;
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm);
     font-weight: 600;
-    letter-spacing: 0.06em;
     color: #FFFFFF;
     background: var(--accent);
-    padding: 5px 10px;
+    padding: 6px 12px;
     border-radius: 0;
     opacity: 0;
     transition: opacity 0.16s ease;
@@ -597,27 +526,27 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
   }
 
-  .card-cat {
-    order: -1;
-    align-self: flex-start;
-    margin-top: 0;
-    margin-bottom: 2px;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+  .card-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .card-num {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm);
+    font-weight: 600;
     color: var(--accent);
-    background: transparent;
-    padding: 0;
-    border-radius: 0;
+    flex-shrink: 0;
   }
 
   .card-title {
-    font-size: 15.5px;
-    font-weight: 650;
+    font-size: var(--text-lg);
+    font-weight: 600;
     letter-spacing: -0.015em;
     color: var(--ink);
     white-space: nowrap;
@@ -626,10 +555,8 @@
   }
 
   .card-sub {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
+    font-size: var(--text-sm);
     color: var(--ink-3);
-    letter-spacing: 0.04em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -987,19 +914,10 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-left">
-        <div class="hero-tag">SWISS GRID · SVG + CSS ARCHIVE</div>
         <h1>视觉风格图谱</h1>
       </div>
       <div class="hero-right">
-        <p class="hero-desc">所有 60 组样张均以纯代码绘制，按竖版、方图、横幅多比例错落排布。支持分类检索、收藏与 Prompt 编辑复制。</p>
-        <div class="hero-index-stamp">
-          <strong>60</strong>
-          <span>/ SAMPLES</span>
-          <span class="hero-index-dot"></span>
-          <span>07 CATEGORIES</span>
-          <span class="hero-index-dot"></span>
-          <span>SWISS SYSTEM</span>
-        </div>
+        <p class="hero-desc">60 组纯代码绘制的竖版、方图与横幅视觉样本，支持按分类筛选、关键词检索、收藏偏好与直接编辑复制 Prompt。</p>
       </div>
     </div>
   </section>
@@ -1195,17 +1113,15 @@
       <text x="556" y="732" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="750" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">01</span>
-        <span class="card-ratio">3:4</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">3:4 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">01</span>
             <h2 class="card-title">复古印刷与博物图鉴风</h2>
           </div>
-          <p class="card-sub">RETRO PRINT / RISOGRAPH / NATURALIST PLATE</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · RETRO PRINT / RISOGRAPH / NATURALIST PLATE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="1" aria-label="收藏 复古印刷与博物图鉴风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -1343,17 +1259,15 @@
             <text x="208" y="65" font-family="monospace" font-size="9.5" fill="#E6F4FF">SHEET 1 / 1</text>
           </g>
         </svg>
-        <span class="card-idx">02</span>
-        <span class="card-ratio">5:2</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">5:2 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">02</span>
             <h2 class="card-title">工程蓝图与剖面微缩风</h2>
           </div>
-          <p class="card-sub">BLUEPRINT / CUTAWAY / TECHNICAL SCHEMATIC</p>
-          <span class="card-cat">技术与数据</span>
+          <p class="card-sub">技术与数据 · BLUEPRINT / CUTAWAY / TECHNICAL SCHEMATIC</p>
         </div>
         <button class="fav-btn" type="button" data-fav="2" aria-label="收藏 工程蓝图与剖面微缩风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -1465,17 +1379,15 @@
       <text x="556" y="682" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="700" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">03</span>
-        <span class="card-ratio">4:5</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:5 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">03</span>
             <h2 class="card-title">杂志社论与克制留白风</h2>
           </div>
-          <p class="card-sub">EDITORIAL / ANALOG MEDITATION</p>
-          <span class="card-cat">东方与人文</span>
+          <p class="card-sub">东方与人文 · EDITORIAL / ANALOG MEDITATION</p>
         </div>
         <button class="fav-btn" type="button" data-fav="3" aria-label="收藏 杂志社论与克制留白风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -1584,17 +1496,15 @@
           <!-- Crisp top & bottom hairline accents -->
           <line x1="0" y1="1" x2="1000" y2="1" stroke="url(#dg-line)" stroke-width="2" opacity="0.7"/>
         </svg>
-        <span class="card-idx">04</span>
-        <span class="card-ratio">1:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">1:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">04</span>
             <h2 class="card-title">暗黑聚光与微光肌理风</h2>
           </div>
-          <p class="card-sub">DARK GLASS / DARK GRADIENT + TEXTURE</p>
-          <span class="card-cat">暗黑与电子</span>
+          <p class="card-sub">暗黑与电子 · DARK GLASS / DARK GRADIENT + TEXTURE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="4" aria-label="收藏 暗黑聚光与微光肌理风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -1682,17 +1592,15 @@
             <text x="0" y="0" font-family="monospace" font-size="11" font-weight="bold" fill="#111111" letter-spacing="1.2">TAPE + TORN PAPER</text>
           </g>
         </svg>
-        <span class="card-idx">05</span>
-        <span class="card-ratio">16:9</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">16:9 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">05</span>
             <h2 class="card-title">尺度对撞与手工拼贴风</h2>
           </div>
-          <p class="card-sub">CONCRETE POETRY / HAND-DRAWN COLLAGE</p>
-          <span class="card-cat">插画与手作</span>
+          <p class="card-sub">插画与手作 · CONCRETE POETRY / HAND-DRAWN COLLAGE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="5" aria-label="收藏 尺度对撞与手工拼贴风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -1752,17 +1660,15 @@
       <text x="556" y="732" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="750" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">06</span>
-        <span class="card-ratio">3:4</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">3:4 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">06</span>
             <h2 class="card-title">瑞士国际极简风</h2>
           </div>
-          <p class="card-sub">SWISS MINIMAL · INTERNATIONAL TYPOGRAPHIC</p>
-          <span class="card-cat">几何与极简</span>
+          <p class="card-sub">几何与极简 · SWISS MINIMAL · INTERNATIONAL TYPOGRAPHIC</p>
         </div>
         <button class="fav-btn" type="button" data-fav="6" aria-label="收藏 瑞士国际极简风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -1831,17 +1737,15 @@
             <rect x="4" y="54" width="220" height="4" fill="#FF2E97" filter="url(#cp-glow)"/>
           </g>
         </svg>
-        <span class="card-idx">07</span>
-        <span class="card-ratio">5:2</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">5:2 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">07</span>
             <h2 class="card-title">赛博朋克霓虹风</h2>
           </div>
-          <p class="card-sub">CYBERPUNK NEON · SYNTHWAVE</p>
-          <span class="card-cat">暗黑与电子</span>
+          <p class="card-sub">暗黑与电子 · CYBERPUNK NEON · SYNTHWAVE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="7" aria-label="收藏 赛博朋克霓虹风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -1906,17 +1810,15 @@
       <text x="556" y="832" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#E04A42">Archive 2026</text>
       <rect x="44" y="850" width="512" height="2" fill="#E04A42" opacity="0.65"/>
     </svg>
-        <span class="card-idx">08</span>
-        <span class="card-ratio">2:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">2:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">08</span>
             <h2 class="card-title">终端命令行风</h2>
           </div>
-          <p class="card-sub">TERMINAL / CLI · MONOSPACE</p>
-          <span class="card-cat">暗黑与电子</span>
+          <p class="card-sub">暗黑与电子 · TERMINAL / CLI · MONOSPACE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="8" aria-label="收藏 终端命令行风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -1977,17 +1879,15 @@
             <text x="64" y="330" font-size="14" fill="#EAE6DA" opacity="0.75">NOTE: 粉笔手绘线条 + 虚线板框 = 极强知识教学亲和力</text>
           </g>
         </svg>
-        <span class="card-idx">09</span>
-        <span class="card-ratio">4:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">09</span>
             <h2 class="card-title">黑板粉笔教学风</h2>
           </div>
-          <p class="card-sub">CHALKBOARD · HAND-DRAWN EDU</p>
-          <span class="card-cat">插画与手作</span>
+          <p class="card-sub">插画与手作 · CHALKBOARD · HAND-DRAWN EDU</p>
         </div>
         <button class="fav-btn" type="button" data-fav="9" aria-label="收藏 黑板粉笔教学风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2040,17 +1940,15 @@
             <rect x="116" y="36" width="28" height="6" fill="#D97706"/>
           </g>
         </svg>
-        <span class="card-idx">10</span>
-        <span class="card-ratio">2:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">2:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">10</span>
             <h2 class="card-title">复古地铁线路图风</h2>
           </div>
-          <p class="card-sub">SUBWAY MAP · TRANSIT DIAGRAM</p>
-          <span class="card-cat">地图与空间</span>
+          <p class="card-sub">地图与空间 · SUBWAY MAP · TRANSIT DIAGRAM</p>
         </div>
         <button class="fav-btn" type="button" data-fav="10" aria-label="收藏 复古地铁线路图风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2095,17 +1993,15 @@
             <circle cx="-20" cy="-76" r="9" fill="#D5C4B0" stroke="none" opacity="0.9"/>
           </g>
         </svg>
-        <span class="card-idx">11</span>
-        <span class="card-ratio">1:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">1:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">11</span>
             <h2 class="card-title">莫兰迪手账风</h2>
           </div>
-          <p class="card-sub">MORANDI JOURNAL · SOFT PALETTE</p>
-          <span class="card-cat">插画与手作</span>
+          <p class="card-sub">插画与手作 · MORANDI JOURNAL · SOFT PALETTE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="11" aria-label="收藏 莫兰迪手账风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2180,17 +2076,15 @@
       <text x="556" y="682" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#E04A42">Archive 2026</text>
       <rect x="44" y="700" width="512" height="2" fill="#E04A42" opacity="0.65"/>
     </svg>
-        <span class="card-idx">12</span>
-        <span class="card-ratio">4:5</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:5 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">12</span>
             <h2 class="card-title">像素复古风</h2>
           </div>
-          <p class="card-sub">PIXEL ART · 8-BIT HUD</p>
-          <span class="card-cat">暗黑与电子</span>
+          <p class="card-sub">暗黑与电子 · PIXEL ART · 8-BIT HUD</p>
         </div>
         <button class="fav-btn" type="button" data-fav="12" aria-label="收藏 像素复古风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2231,17 +2125,15 @@
             <text x="124" y="52" text-anchor="middle" font-family="'PingFang SC', sans-serif" font-size="26" font-weight="900" fill="#111111">高饱和反差</text>
           </g>
         </svg>
-        <span class="card-idx">13</span>
-        <span class="card-ratio">4:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">13</span>
             <h2 class="card-title">新野兽派撞色风</h2>
           </div>
-          <p class="card-sub">NEO-BRUTALISM · LOUD POP</p>
-          <span class="card-cat">几何与极简</span>
+          <p class="card-sub">几何与极简 · NEO-BRUTALISM · LOUD POP</p>
         </div>
         <button class="fav-btn" type="button" data-fav="13" aria-label="收藏 新野兽派撞色风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2308,17 +2200,15 @@
             <text x="120" y="308" text-anchor="middle" font-family="Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0058A3">DONE!</text>
           </g>
         </svg>
-        <span class="card-idx">14</span>
-        <span class="card-ratio">3:2</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">3:2 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">14</span>
             <h2 class="card-title">宜家说明书风</h2>
           </div>
-          <p class="card-sub">IKEA MANUAL · LINE INSTRUCTION</p>
-          <span class="card-cat">技术与数据</span>
+          <p class="card-sub">技术与数据 · IKEA MANUAL · LINE INSTRUCTION</p>
         </div>
         <button class="fav-btn" type="button" data-fav="14" aria-label="收藏 宜家说明书风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2360,17 +2250,15 @@
             </g>
           </g>
         </svg>
-        <span class="card-idx">15</span>
-        <span class="card-ratio">1:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">1:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">15</span>
             <h2 class="card-title">折纸几何风</h2>
           </div>
-          <p class="card-sub">ORIGAMI · LOW-POLY FACETS</p>
-          <span class="card-cat">几何与极简</span>
+          <p class="card-sub">几何与极简 · ORIGAMI · LOW-POLY FACETS</p>
         </div>
         <button class="fav-btn" type="button" data-fav="15" aria-label="收藏 折纸几何风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2588,17 +2476,15 @@
         <text x="84" y="1144" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2.2" fill="#F6EEDB" opacity="0.72">WPA SCREEN-PRINT EDITION</text>
         <text x="716" y="1144" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2.2" fill="#F6EEDB" opacity="0.72">NO. 1225 · 1600×2400</text>
       </svg>
-        <span class="card-idx">16</span>
-        <span class="card-ratio">2:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">2:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">16</span>
             <h2 class="card-title">国家公园丝网海报风</h2>
           </div>
-          <p class="card-sub">PARK POSTER · WPA SCREEN-PRINT</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · PARK POSTER · WPA SCREEN-PRINT</p>
         </div>
         <button class="fav-btn" type="button" data-fav="16" aria-label="收藏 国家公园丝网海报风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2654,17 +2540,15 @@
             <text x="0" y="218" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="#4A453F">Source: Archive Typography Dept. (1920–2026)</text>
           </g>
         </svg>
-        <span class="card-idx">17</span>
-        <span class="card-ratio">16:9</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">16:9 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">17</span>
             <h2 class="card-title">老报刊铅字风</h2>
           </div>
-          <p class="card-sub">NEWSPAPER · BROADSHEET</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · NEWSPAPER · BROADSHEET</p>
         </div>
         <button class="fav-btn" type="button" data-fav="17" aria-label="收藏 老报刊铅字风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2715,17 +2599,15 @@
           </g>
           <rect width="1000" height="400" fill="url(#vw-scan)" pointer-events="none"/>
         </svg>
-        <span class="card-idx">18</span>
-        <span class="card-ratio">5:2</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">5:2 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">18</span>
             <h2 class="card-title">蒸汽波复古风</h2>
           </div>
-          <p class="card-sub">VAPORWAVE · RETRO FUTURIST</p>
-          <span class="card-cat">暗黑与电子</span>
+          <p class="card-sub">暗黑与电子 · VAPORWAVE · RETRO FUTURIST</p>
         </div>
         <button class="fav-btn" type="button" data-fav="18" aria-label="收藏 蒸汽波复古风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2787,17 +2669,15 @@
       <text x="556" y="732" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="750" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">19</span>
-        <span class="card-ratio">3:4</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">3:4 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">19</span>
             <h2 class="card-title">极简水彩绘本风</h2>
           </div>
-          <p class="card-sub">STORYBOOK WATERCOLOR · ORGANIC</p>
-          <span class="card-cat">插画与手作</span>
+          <p class="card-sub">插画与手作 · STORYBOOK WATERCOLOR · ORGANIC</p>
         </div>
         <button class="fav-btn" type="button" data-fav="19" aria-label="收藏 极简水彩绘本风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2825,17 +2705,15 @@
           <rect x="640" y="314" width="320" height="36" fill="#FFFFFF"/>
           <text x="800" y="338" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" letter-spacing="3" fill="#000000">BRUTALIST · 5:2</text>
         </svg>
-        <span class="card-idx">20</span>
-        <span class="card-ratio">4:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">20</span>
             <h2 class="card-title">粗野主义黑白风</h2>
           </div>
-          <p class="card-sub">BRUTALIST · MONOCHROME</p>
-          <span class="card-cat">几何与极简</span>
+          <p class="card-sub">几何与极简 · BRUTALIST · MONOCHROME</p>
         </div>
         <button class="fav-btn" type="button" data-fav="20" aria-label="收藏 粗野主义黑白风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2881,17 +2759,15 @@
       <text x="556" y="682" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="700" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">21</span>
-        <span class="card-ratio">4:5</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:5 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">21</span>
             <h2 class="card-title">包豪斯几何构成风</h2>
           </div>
-          <p class="card-sub">BAUHAUS · PRIMARY GEOMETRY</p>
-          <span class="card-cat">几何与极简</span>
+          <p class="card-sub">几何与极简 · BAUHAUS · PRIMARY GEOMETRY</p>
         </div>
         <button class="fav-btn" type="button" data-fav="21" aria-label="收藏 包豪斯几何构成风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2921,17 +2797,15 @@
           <text x="122" y="80" font-family="'Songti SC', Georgia, serif" font-size="40" font-weight="bold" fill="#1D3E68">浮世绘</text>
           <text x="124" y="106" font-family="monospace" font-size="11" letter-spacing="3" fill="#2A4465">WOODBLOCK · NO. 22</text>
         </svg>
-        <span class="card-idx">22</span>
-        <span class="card-ratio">16:10</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">16:10 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">22</span>
             <h2 class="card-title">浮世绘浪潮风</h2>
           </div>
-          <p class="card-sub">UKIYOE · WOODBLOCK WAVE</p>
-          <span class="card-cat">东方与人文</span>
+          <p class="card-sub">东方与人文 · UKIYOE · WOODBLOCK WAVE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="22" aria-label="收藏 浮世绘浪潮风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -2961,17 +2835,15 @@
           <text x="500" y="264" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="6" fill="#D4AF37">ART DECO · 1925</text>
           <line x1="360" y1="286" x2="640" y2="286" stroke="#D4AF37" stroke-width="1.5"/>
         </svg>
-        <span class="card-idx">23</span>
-        <span class="card-ratio">2:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">2:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">23</span>
             <h2 class="card-title">装饰艺术金黑风</h2>
           </div>
-          <p class="card-sub">ART DECO · GILDED GEOMETRY</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · ART DECO · GILDED GEOMETRY</p>
         </div>
         <button class="fav-btn" type="button" data-fav="23" aria-label="收藏 装饰艺术金黑风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3007,17 +2879,15 @@
           <rect x="650" y="242" width="218" height="8" rx="4" fill="rgba(255,255,255,0.6)"/>
           <rect x="650" y="242" width="184" height="8" rx="4" fill="#FFFFFF"/>
         </svg>
-        <span class="card-idx">24</span>
-        <span class="card-ratio">1:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">1:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">24</span>
             <h2 class="card-title">极简玻璃拟态风</h2>
           </div>
-          <p class="card-sub">GLASSMORPHISM · FROSTED LAYERS</p>
-          <span class="card-cat">几何与极简</span>
+          <p class="card-sub">几何与极简 · GLASSMORPHISM · FROSTED LAYERS</p>
         </div>
         <button class="fav-btn" type="button" data-fav="24" aria-label="收藏 极简玻璃拟态风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3073,17 +2943,15 @@
       <text x="556" y="732" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="750" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">25</span>
-        <span class="card-ratio">3:4</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">3:4 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">25</span>
             <h2 class="card-title">柔光新拟态风</h2>
           </div>
-          <p class="card-sub">NEUMORPHISM · SOFT UI</p>
-          <span class="card-cat">几何与极简</span>
+          <p class="card-sub">几何与极简 · NEUMORPHISM · SOFT UI</p>
         </div>
         <button class="fav-btn" type="button" data-fav="25" aria-label="收藏 柔光新拟态风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3124,17 +2992,15 @@
             <text x="500" y="346" text-anchor="middle" font-size="12" letter-spacing="3" fill="#F59E0B">AP ON · MACH 0.82 · NOMINAL</text>
           </g>
         </svg>
-        <span class="card-idx">26</span>
-        <span class="card-ratio">5:2</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">5:2 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">26</span>
             <h2 class="card-title">航空仪表盘风</h2>
           </div>
-          <p class="card-sub">AVIONICS · COCKPIT HUD</p>
-          <span class="card-cat">技术与数据</span>
+          <p class="card-sub">技术与数据 · AVIONICS · COCKPIT HUD</p>
         </div>
         <button class="fav-btn" type="button" data-fav="26" aria-label="收藏 航空仪表盘风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3167,17 +3033,15 @@
           <text x="56" y="156" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="44" font-weight="700" fill="#0F172A">等距微缩</text>
           <text x="860" y="346" font-family="monospace" font-size="12" fill="#64748B">ISO · 27</text>
         </svg>
-        <span class="card-idx">27</span>
-        <span class="card-ratio">4:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">27</span>
             <h2 class="card-title">等距微缩建筑风</h2>
           </div>
-          <p class="card-sub">ISOMETRIC · MINI DIORAMA</p>
-          <span class="card-cat">地图与空间</span>
+          <p class="card-sub">地图与空间 · ISOMETRIC · MINI DIORAMA</p>
         </div>
         <button class="fav-btn" type="button" data-fav="27" aria-label="收藏 等距微缩建筑风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3246,17 +3110,15 @@
       <text x="556" y="832" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#E04A42">Archive 2026</text>
       <rect x="44" y="850" width="512" height="2" fill="#E04A42" opacity="0.65"/>
     </svg>
-        <span class="card-idx">28</span>
-        <span class="card-ratio">2:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">2:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">28</span>
             <h2 class="card-title">暗房胶片接触印相风</h2>
           </div>
-          <p class="card-sub">FILM CONTACT · 35MM STRIP</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · FILM CONTACT · 35MM STRIP</p>
         </div>
         <button class="fav-btn" type="button" data-fav="28" aria-label="收藏 暗房胶片接触印相风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3312,17 +3174,15 @@
             <text x="170" y="9" font-family="monospace" font-size="11" fill="#94A3B8">LOW → HIGH DENSITY</text>
           </g>
         </svg>
-        <span class="card-idx">29</span>
-        <span class="card-ratio">16:9</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">16:9 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">29</span>
             <h2 class="card-title">彩色热力数据风</h2>
           </div>
-          <p class="card-sub">HEATMAP · MATRIX VIZ</p>
-          <span class="card-cat">技术与数据</span>
+          <p class="card-sub">技术与数据 · HEATMAP · MATRIX VIZ</p>
         </div>
         <button class="fav-btn" type="button" data-fav="29" aria-label="收藏 彩色热力数据风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3358,17 +3218,15 @@
             <text x="0" y="76" font-family="monospace" font-size="14" letter-spacing="3" fill="#CBD5E1">ORBITAL MISSION PATCH · 2026</text>
           </g>
         </svg>
-        <span class="card-idx">30</span>
-        <span class="card-ratio">1:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">1:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">30</span>
             <h2 class="card-title">太空任务徽章风</h2>
           </div>
-          <p class="card-sub">SPACE PATCH · RETRO NASA</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · SPACE PATCH · RETRO NASA</p>
         </div>
         <button class="fav-btn" type="button" data-fav="30" aria-label="收藏 太空任务徽章风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3416,17 +3274,15 @@
       <text x="556" y="682" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="700" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">31</span>
-        <span class="card-ratio">4:5</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:5 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">31</span>
             <h2 class="card-title">药剂师博物标签风</h2>
           </div>
-          <p class="card-sub">APOTHECARY · VINTAGE LABEL</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · APOTHECARY · VINTAGE LABEL</p>
         </div>
         <button class="fav-btn" type="button" data-fav="31" aria-label="收藏 药剂师博物标签风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3454,17 +3310,15 @@
           <rect x="44" y="34" width="164" height="44" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
           <text x="126" y="62" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#111111">POP ART #32</text>
         </svg>
-        <span class="card-idx">32</span>
-        <span class="card-ratio">3:2</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">3:2 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">32</span>
             <h2 class="card-title">波普网点漫画风</h2>
           </div>
-          <p class="card-sub">POP ART · BEN-DAY COMIC</p>
-          <span class="card-cat">插画与手作</span>
+          <p class="card-sub">插画与手作 · POP ART · BEN-DAY COMIC</p>
         </div>
         <button class="fav-btn" type="button" data-fav="32" aria-label="收藏 波普网点漫画风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3511,17 +3365,15 @@
           <text x="64" y="138" font-family="'Songti SC', Georgia, serif" font-size="48" fill="#F0FDFA">极光之夜</text>
           <text x="66" y="168" font-family="monospace" font-size="12" letter-spacing="3" fill="#5EEAD4">TROMSØ · 69.6° N</text>
         </svg>
-        <span class="card-idx">33</span>
-        <span class="card-ratio">5:2</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">5:2 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">33</span>
             <h2 class="card-title">极光北欧木屋风</h2>
           </div>
-          <p class="card-sub">NORDIC AURORA · NIGHT SKY</p>
-          <span class="card-cat">暗黑与电子</span>
+          <p class="card-sub">暗黑与电子 · NORDIC AURORA · NIGHT SKY</p>
         </div>
         <button class="fav-btn" type="button" data-fav="33" aria-label="收藏 极光北欧木屋风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3572,17 +3424,15 @@
       <text x="556" y="732" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="750" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">34</span>
-        <span class="card-ratio">3:4</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">3:4 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">34</span>
             <h2 class="card-title">敦煌壁画矿物色风</h2>
           </div>
-          <p class="card-sub">DUNHUANG · MINERAL MURAL</p>
-          <span class="card-cat">东方与人文</span>
+          <p class="card-sub">东方与人文 · DUNHUANG · MINERAL MURAL</p>
         </div>
         <button class="fav-btn" type="button" data-fav="34" aria-label="收藏 敦煌壁画矿物色风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3614,17 +3464,15 @@
           <text x="160" y="308" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="3" fill="#3B67C4">COBALT GLAZE</text>
           <text x="840" y="308" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="3" fill="#3B67C4">NO. 35 · KILN</text>
         </svg>
-        <span class="card-idx">35</span>
-        <span class="card-ratio">4:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">35</span>
             <h2 class="card-title">青花瓷纹样风</h2>
           </div>
-          <p class="card-sub">BLUE & WHITE · PORCELAIN</p>
-          <span class="card-cat">东方与人文</span>
+          <p class="card-sub">东方与人文 · BLUE & WHITE · PORCELAIN</p>
         </div>
         <button class="fav-btn" type="button" data-fav="35" aria-label="收藏 青花瓷纹样风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3659,17 +3507,15 @@
             <text x="0" y="130" font-size="13" opacity="0.75">CONTACTS: 03 VERIFIED</text>
           </g>
         </svg>
-        <span class="card-idx">36</span>
-        <span class="card-ratio">16:10</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">16:10 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">36</span>
             <h2 class="card-title">雷达声呐扫描风</h2>
           </div>
-          <p class="card-sub">RADAR SONAR · TELEMETRY</p>
-          <span class="card-cat">技术与数据</span>
+          <p class="card-sub">技术与数据 · RADAR SONAR · TELEMETRY</p>
         </div>
         <button class="fav-btn" type="button" data-fav="36" aria-label="收藏 雷达声呐扫描风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3706,17 +3552,15 @@
           <text x="66" y="182" font-family="monospace" font-size="12" letter-spacing="2" fill="#78716C">ELEVATION · SCALE 1:100</text>
           <text x="404" y="226" text-anchor="end" font-family="monospace" font-size="11" fill="#B91C1C">H=6.4m</text>
         </svg>
-        <span class="card-idx">37</span>
-        <span class="card-ratio">2:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">2:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">37</span>
             <h2 class="card-title">建筑草图钢笔风</h2>
           </div>
-          <p class="card-sub">ARCHITECT SKETCH · INK LINE</p>
-          <span class="card-cat">地图与空间</span>
+          <p class="card-sub">地图与空间 · ARCHITECT SKETCH · INK LINE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="37" aria-label="收藏 建筑草图钢笔风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3748,17 +3592,15 @@
           <text x="208" y="294" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#D99B26">Jazz Quartet · Stereo</text>
           <text x="208" y="336" font-family="monospace" font-size="11" letter-spacing="3" fill="#A8A29E">CAT. NO. LP-038</text>
         </svg>
-        <span class="card-idx">38</span>
-        <span class="card-ratio">1:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">1:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">38</span>
             <h2 class="card-title">黑胶唱片封面风</h2>
           </div>
-          <p class="card-sub">VINYL SLEEVE · JAZZ LP</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · VINYL SLEEVE · JAZZ LP</p>
         </div>
         <button class="fav-btn" type="button" data-fav="38" aria-label="收藏 黑胶唱片封面风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3788,17 +3630,15 @@
             <text x="0" y="-32" text-anchor="middle" font-family="monospace" font-size="10" fill="#2D3A30" stroke="none">N</text>
           </g>
         </svg>
-        <span class="card-idx">39</span>
-        <span class="card-ratio">16:9</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">16:9 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">39</span>
             <h2 class="card-title">等高线地形图风</h2>
           </div>
-          <p class="card-sub">TOPOGRAPHIC · CONTOUR MAP</p>
-          <span class="card-cat">地图与空间</span>
+          <p class="card-sub">地图与空间 · TOPOGRAPHIC · CONTOUR MAP</p>
         </div>
         <button class="fav-btn" type="button" data-fav="39" aria-label="收藏 等高线地形图风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3844,17 +3684,15 @@
           </g>
           <text x="500" y="330" text-anchor="middle" font-family="'Songti SC', Georgia, serif" font-size="28" letter-spacing="8" fill="#1C1917">静夜奏鸣曲</text>
         </svg>
-        <span class="card-idx">40</span>
-        <span class="card-ratio">5:2</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">5:2 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">40</span>
             <h2 class="card-title">极简乐谱律动风</h2>
           </div>
-          <p class="card-sub">SHEET MUSIC · MINIMAL SCORE</p>
-          <span class="card-cat">东方与人文</span>
+          <p class="card-sub">东方与人文 · SHEET MUSIC · MINIMAL SCORE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="40" aria-label="收藏 极简乐谱律动风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3907,17 +3745,15 @@
       <text x="556" y="682" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#E04A42">Archive 2026</text>
       <rect x="44" y="700" width="512" height="2" fill="#E04A42" opacity="0.65"/>
     </svg>
-        <span class="card-idx">41</span>
-        <span class="card-ratio">4:5</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:5 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">41</span>
             <h2 class="card-title">彩色玻璃花窗风</h2>
           </div>
-          <p class="card-sub">STAINED GLASS · LEADED MOSAIC</p>
-          <span class="card-cat">插画与手作</span>
+          <p class="card-sub">插画与手作 · STAINED GLASS · LEADED MOSAIC</p>
         </div>
         <button class="fav-btn" type="button" data-fav="41" aria-label="收藏 彩色玻璃花窗风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -3973,17 +3809,15 @@
       <text x="556" y="732" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="750" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">42</span>
-        <span class="card-ratio">3:4</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">3:4 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">42</span>
             <h2 class="card-title">复古航空行李标签风</h2>
           </div>
-          <p class="card-sub">VINTAGE LUGGAGE · AIRMAIL</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · VINTAGE LUGGAGE · AIRMAIL</p>
         </div>
         <button class="fav-btn" type="button" data-fav="42" aria-label="收藏 复古航空行李标签风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4009,17 +3843,15 @@
           <text x="64" y="96" font-family="'Songti SC', Georgia, serif" font-size="42" font-weight="600" fill="#7C2D12">层叠纸雕</text>
           <text x="66" y="124" font-family="monospace" font-size="11" letter-spacing="3" fill="#9A3412">PAPERCUT LIGHTBOX · 43</text>
         </svg>
-        <span class="card-idx">43</span>
-        <span class="card-ratio">4:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">43</span>
             <h2 class="card-title">剪纸层叠灯箱风</h2>
           </div>
-          <p class="card-sub">PAPERCUT · SHADOW BOX</p>
-          <span class="card-cat">插画与手作</span>
+          <p class="card-sub">插画与手作 · PAPERCUT · SHADOW BOX</p>
         </div>
         <button class="fav-btn" type="button" data-fav="43" aria-label="收藏 剪纸层叠灯箱风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4068,17 +3900,15 @@
       <text x="556" y="832" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="850" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">44</span>
-        <span class="card-ratio">2:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">2:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">44</span>
             <h2 class="card-title">黑白木刻版画风</h2>
           </div>
-          <p class="card-sub">WOODCUT · ENGRAVING PRINT</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · WOODCUT · ENGRAVING PRINT</p>
         </div>
         <button class="fav-btn" type="button" data-fav="44" aria-label="收藏 黑白木刻版画风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4105,17 +3935,15 @@
           <text x="730" y="246" text-anchor="middle" font-family="monospace" font-size="11" fill="#334155">1024 hPa</text>
           <text x="48" y="64" font-family="monospace" font-size="12" font-weight="bold" letter-spacing="2" fill="#0F172A">SYNOPTIC CHART · 45</text>
         </svg>
-        <span class="card-idx">45</span>
-        <span class="card-ratio">16:10</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">16:10 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">45</span>
             <h2 class="card-title">极简气象雷达云图风</h2>
           </div>
-          <p class="card-sub">WEATHER MAP · ISOBAR CHART</p>
-          <span class="card-cat">地图与空间</span>
+          <p class="card-sub">地图与空间 · WEATHER MAP · ISOBAR CHART</p>
         </div>
         <button class="fav-btn" type="button" data-fav="45" aria-label="收藏 极简气象雷达云图风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4142,17 +3970,15 @@
           <text x="958" y="48" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#FBBF24">CH2 TRIG · RUN</text>
           <text x="42" y="366" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#22C55E" opacity="0.8">TIMEBASE: 1.0ms · CRT-46</text>
         </svg>
-        <span class="card-idx">46</span>
-        <span class="card-ratio">5:2</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">5:2 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">46</span>
             <h2 class="card-title">复古电波示波器风</h2>
           </div>
-          <p class="card-sub">OSCILLOSCOPE · CRT WAVE</p>
-          <span class="card-cat">暗黑与电子</span>
+          <p class="card-sub">暗黑与电子 · OSCILLOSCOPE · CRT WAVE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="46" aria-label="收藏 复古电波示波器风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4181,17 +4007,15 @@
           <text x="500" y="210" text-anchor="middle" font-family="'Songti SC', Georgia, serif" font-size="44" fill="#2D261F">手作拼布</text>
           <text x="500" y="242" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="3" fill="#6E5A49">FOLK PATCHWORK · 47</text>
         </svg>
-        <span class="card-idx">47</span>
-        <span class="card-ratio">1:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">1:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">47</span>
             <h2 class="card-title">拼布被面几何风</h2>
           </div>
-          <p class="card-sub">QUILT BLOCK · FOLK PATCHWORK</p>
-          <span class="card-cat">插画与手作</span>
+          <p class="card-sub">插画与手作 · QUILT BLOCK · FOLK PATCHWORK</p>
         </div>
         <button class="fav-btn" type="button" data-fav="47" aria-label="收藏 拼布被面几何风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4217,17 +4041,15 @@
           <text x="826" y="274" text-anchor="middle" font-family="Impact, sans-serif" font-size="120" fill="#FACC15">!</text>
           <text x="68" y="380" font-family="monospace" font-size="14" letter-spacing="3" fill="#FACC15">INDUSTRIAL SPEC · REV 2026</text>
         </svg>
-        <span class="card-idx">48</span>
-        <span class="card-ratio">2:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">2:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">48</span>
             <h2 class="card-title">工业危险警示风</h2>
           </div>
-          <p class="card-sub">HAZARD STRIPE · INDUSTRIAL</p>
-          <span class="card-cat">技术与数据</span>
+          <p class="card-sub">技术与数据 · HAZARD STRIPE · INDUSTRIAL</p>
         </div>
         <button class="fav-btn" type="button" data-fav="48" aria-label="收藏 工业危险警示风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4276,17 +4098,15 @@
       <text x="556" y="732" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#E04A42">Archive 2026</text>
       <rect x="44" y="750" width="512" height="2" fill="#E04A42" opacity="0.65"/>
     </svg>
-        <span class="card-idx">49</span>
-        <span class="card-ratio">3:4</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">3:4 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">49</span>
             <h2 class="card-title">极简日晷天文风</h2>
           </div>
-          <p class="card-sub">ASTRONOMICAL · CELESTIAL CHART</p>
-          <span class="card-cat">地图与空间</span>
+          <p class="card-sub">地图与空间 · ASTRONOMICAL · CELESTIAL CHART</p>
         </div>
         <button class="fav-btn" type="button" data-fav="49" aria-label="收藏 极简日晷天文风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4322,17 +4142,15 @@
             <line x1="0" y1="36" x2="884" y2="36" stroke="#181A1D" stroke-width="2.5"/>
           </g>
         </svg>
-        <span class="card-idx">50</span>
-        <span class="card-ratio">16:9</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">16:9 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">50</span>
             <h2 class="card-title">复古火车时刻表风</h2>
           </div>
-          <p class="card-sub">RAILWAY · TIMETABLE BOARD</p>
-          <span class="card-cat">技术与数据</span>
+          <p class="card-sub">技术与数据 · RAILWAY · TIMETABLE BOARD</p>
         </div>
         <button class="fav-btn" type="button" data-fav="50" aria-label="收藏 复古火车时刻表风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4381,17 +4199,15 @@
       <text x="556" y="682" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="700" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">51</span>
-        <span class="card-ratio">4:5</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:5 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">51</span>
             <h2 class="card-title">几何马赛克瓷砖风</h2>
           </div>
-          <p class="card-sub">AZULEJO · GEOMETRIC TILE</p>
-          <span class="card-cat">几何与极简</span>
+          <p class="card-sub">几何与极简 · AZULEJO · GEOMETRIC TILE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="51" aria-label="收藏 几何马赛克瓷砖风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4416,17 +4232,15 @@
           <text x="54" y="68" font-family="Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#0F172A">GENOMICS · HELIX 52</text>
           <text x="946" y="352" text-anchor="end" font-family="monospace" font-size="12" fill="#64748B">A–T / G–C SEQUENCE</text>
         </svg>
-        <span class="card-idx">52</span>
-        <span class="card-ratio">5:2</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">5:2 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">52</span>
             <h2 class="card-title">极简基因双螺旋风</h2>
           </div>
-          <p class="card-sub">BIOTECH · DNA HELIX</p>
-          <span class="card-cat">技术与数据</span>
+          <p class="card-sub">技术与数据 · BIOTECH · DNA HELIX</p>
         </div>
         <button class="fav-btn" type="button" data-fav="52" aria-label="收藏 极简基因双螺旋风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4453,17 +4267,15 @@
             <text x="2" y="96" font-family="monospace" font-size="13" fill="#6E5A49">FLORAL · CITRUS · COCOA · 1:15</text>
           </g>
         </svg>
-        <span class="card-idx">53</span>
-        <span class="card-ratio">4:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">53</span>
             <h2 class="card-title">咖啡冲煮风味轮风</h2>
           </div>
-          <p class="card-sub">FLAVOR WHEEL · COFFEE LAB</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · FLAVOR WHEEL · COFFEE LAB</p>
         </div>
         <button class="fav-btn" type="button" data-fav="53" aria-label="收藏 咖啡冲煮风味轮风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4495,17 +4307,15 @@
             <text x="105" y="238" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#57534E">Field #54</text>
           </g>
         </svg>
-        <span class="card-idx">54</span>
-        <span class="card-ratio">3:2</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">3:2 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">54</span>
             <h2 class="card-title">复古拍立得相册风</h2>
           </div>
-          <p class="card-sub">POLAROID · ANALOG SNAPSHOT</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · POLAROID · ANALOG SNAPSHOT</p>
         </div>
         <button class="fav-btn" type="button" data-fav="54" aria-label="收藏 复古拍立得相册风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4536,17 +4346,15 @@
           <text x="275" y="312" text-anchor="middle" font-family="monospace" font-size="13" fill="#52525B">LIVING · 38 m²</text>
           <text x="705" y="312" text-anchor="middle" font-family="monospace" font-size="13" fill="#52525B">STUDIO · 30 m²</text>
         </svg>
-        <span class="card-idx">55</span>
-        <span class="card-ratio">16:10</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">16:10 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">55</span>
             <h2 class="card-title">极简建筑平面图风</h2>
           </div>
-          <p class="card-sub">FLOOR PLAN · ARCHITECTURAL</p>
-          <span class="card-cat">地图与空间</span>
+          <p class="card-sub">地图与空间 · FLOOR PLAN · ARCHITECTURAL</p>
         </div>
         <button class="fav-btn" type="button" data-fav="55" aria-label="收藏 极简建筑平面图风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4592,17 +4400,15 @@
       <text x="556" y="832" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="850" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">56</span>
-        <span class="card-ratio">2:3</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">2:3 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">56</span>
             <h2 class="card-title">水墨留白山水风</h2>
           </div>
-          <p class="card-sub">INK WASH · SHANSHUI</p>
-          <span class="card-cat">东方与人文</span>
+          <p class="card-sub">东方与人文 · INK WASH · SHANSHUI</p>
         </div>
         <button class="fav-btn" type="button" data-fav="56" aria-label="收藏 水墨留白山水风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4623,17 +4429,15 @@
           </g>
           <text x="500" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="20" letter-spacing="6" fill="#F8FAFC">INSERT COIN · 57</text>
         </svg>
-        <span class="card-idx">57</span>
-        <span class="card-ratio">2:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">2:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">57</span>
             <h2 class="card-title">复古街机计分屏风</h2>
           </div>
-          <p class="card-sub">ARCADE · HIGH SCORE CRT</p>
-          <span class="card-cat">暗黑与电子</span>
+          <p class="card-sub">暗黑与电子 · ARCADE · HIGH SCORE CRT</p>
         </div>
         <button class="fav-btn" type="button" data-fav="57" aria-label="收藏 复古街机计分屏风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4662,17 +4466,15 @@
           <circle cx="486" cy="154" r="5" fill="#14B8A6" opacity="0.5"/>
           <text x="500" y="56" text-anchor="middle" font-family="monospace" font-size="12" letter-spacing="3" fill="#64748B">TITRATION LAB · NO. 58</text>
         </svg>
-        <span class="card-idx">58</span>
-        <span class="card-ratio">1:1</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">1:1 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">58</span>
             <h2 class="card-title">实验室化学烧杯风</h2>
           </div>
-          <p class="card-sub">CHEMISTRY · LAB GLASSWARE</p>
-          <span class="card-cat">技术与数据</span>
+          <p class="card-sub">技术与数据 · CHEMISTRY · LAB GLASSWARE</p>
         </div>
         <button class="fav-btn" type="button" data-fav="58" aria-label="收藏 实验室化学烧杯风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4708,17 +4510,15 @@
           <text x="110" y="364" font-family="monospace" font-size="13" fill="#E5C07B">02:48 / 04:12</text>
           <text x="890" y="364" text-anchor="end" font-family="monospace" font-size="13" letter-spacing="3" fill="#9CA3AF">MASTERING · 59</text>
         </svg>
-        <span class="card-idx">59</span>
-        <span class="card-ratio">16:9</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">16:9 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">59</span>
             <h2 class="card-title">现代音乐黑金波形风</h2>
           </div>
-          <p class="card-sub">AUDIO WAVE · SOUND STUDIO</p>
-          <span class="card-cat">暗黑与电子</span>
+          <p class="card-sub">暗黑与电子 · AUDIO WAVE · SOUND STUDIO</p>
         </div>
         <button class="fav-btn" type="button" data-fav="59" aria-label="收藏 现代音乐黑金波形风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -4769,17 +4569,15 @@
       <text x="556" y="682" text-anchor="end" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#D4231A">Archive 2026</text>
       <rect x="44" y="700" width="512" height="2" fill="#D4231A" opacity="0.65"/>
     </svg>
-        <span class="card-idx">60</span>
-        <span class="card-ratio">4:5</span>
-        <span class="card-hover-pill">查看 Prompt ↗</span>
+        <span class="card-hover-pill">4:5 · 查看 Prompt ↗</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
           <div class="card-title-row">
+            <span class="card-num">60</span>
             <h2 class="card-title">纪念邮票齿孔风</h2>
           </div>
-          <p class="card-sub">POSTAGE STAMP · AIRMAIL</p>
-          <span class="card-cat">印刷与复古</span>
+          <p class="card-sub">印刷与复古 · POSTAGE STAMP · AIRMAIL</p>
         </div>
         <button class="fav-btn" type="button" data-fav="60" aria-label="收藏 纪念邮票齿孔风" title="收藏">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
